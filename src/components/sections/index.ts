@@ -1,0 +1,12 @@
+export { Navbar } from "./navbar";
+export { Hero } from "./hero";
+export { TrustBar } from "./trust-bar";
+export { About } from "./about";
+export { Services } from "./services";
+export { BeforeAfter } from "./before-after";
+export { Doctors } from "./doctors";
+export { Process } from "./process";
+export { Testimonials } from "./testimonials";
+export { FAQ } from "./faq";
+export { Booking } from "./booking";
+export { Footer } from "./footer";

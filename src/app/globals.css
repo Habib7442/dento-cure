@@ -1,26 +1,160 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+/* =========================================================
+   BRAND COLORS — change the clinic colors here only.
+   ========================================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --midnight: #0a1b3d; /* darkest: main text, dark sections, footer */
+  --blue: #2d5bff; /* primary: buttons, links, icons, highlights */
+  --softblue: #bfd3ff; /* soft accents, badges, light cards, glows */
+  --page: #f3f6fd; /* page background */
+  --lime: #d4f25a; /* main CTA + small highlights (text on it = midnight) */
+  --white: #ffffff; /* cards */
+  --body: #4a5878; /* muted text */
+
+  /* Shared radius (cards = 1rem). Buttons are fully rounded pills. */
+  --radius: 1rem;
+
+  /* Height of the sticky navbar — used for anchor scroll offset */
+  --nav-height: 96px;
+
+  /* ---- shadcn theme, mapped to the brand colors above ---- */
+  --background: var(--page);
+  --foreground: var(--midnight);
+  --card: var(--white);
+  --card-foreground: var(--midnight);
+  --popover: var(--white);
+  --popover-foreground: var(--midnight);
+  --primary: var(--blue);
+  --primary-foreground: var(--white);
+  --secondary: var(--softblue);
+  --secondary-foreground: var(--midnight);
+  --muted: #e6ecfa;
+  --muted-foreground: var(--body);
+  --accent: var(--lime);
+  --accent-foreground: var(--midnight);
+  --destructive: #e5484d;
+  --border: #dbe3f5;
+  --input: #dbe3f5;
+  --ring: var(--blue);
 }
 
 @theme inline {
+  /* Brand utility classes: bg-midnight, text-midnight, bg-blue, bg-softblue, bg-lime, bg-page, text-body ... */
+  --color-midnight: var(--midnight);
+  --color-blue: var(--blue);
+  --color-softblue: var(--softblue);
+  --color-page: var(--page);
+  --color-lime: var(--lime);
+  --color-body: var(--body);
+
+  /* shadcn semantic colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Fonts: font-heading, font-accent, font-body (variables set in layout.tsx) */
+  --font-heading: var(--font-heading);
+  --font-accent: var(--font-accent);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
+
+  /* Radius scale */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Marquee (slow scrolling text row) */
+@theme {
+  --animate-marquee: marquee 60s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+    scroll-padding-top: var(--nav-height);
+  }
+  body {
+    @apply bg-background font-body text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Lime keyboard focus ring (with a thin midnight inner ring so it shows on light and dark). */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--midnight);
+  }
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
