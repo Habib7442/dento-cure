@@ -49,7 +49,7 @@ function dayText(d: Day) {
 
 /**
  * Display lines, with consecutive days that share the same hours grouped:
- * [{ days: "Monday – Saturday", time: "9:00 AM – 8:00 PM" }, { days: "Sunday", time: "10:00 AM – 1:00 PM (by appointment)" }]
+ * [{ days: "Monday – Saturday", time: "9:30 AM – 8:00 PM" }, { days: "Sunday", time: "Closed" }]
  */
 export function hoursLines() {
   const groups: { first: string; last: string; time: string }[] = [];

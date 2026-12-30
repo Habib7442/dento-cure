@@ -139,7 +139,7 @@ export async function Footer() {
                 <p className="flex gap-3">
                   <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-lime" />
                   <span>
-                    {address.street}, {address.area}, {address.city}, {address.state} {address.postalCode}
+                    {address.street}, {address.area}, {address.city} ({address.district}), {address.state} {address.postalCode}
                   </span>
                 </p>
                 <p className="flex gap-3">

@@ -13,11 +13,13 @@
 
 export const site = {
   /* ---------------- Clinic basics ---------------- */
-  name: "Dent-0-Care",
-  shortName: "Dent-0-Care",
+  name: "Dent-O-Care",
+  shortName: "Dent-O-Care",
+  // Full name, used for Google (schema) and SEO
+  fullName: "Dent-O-Care Advanced Multi-speciality Dental Clinic",
   tagline: "Modern, gentle dentistry for the whole family",
   description:
-    "Dent-0-Care is a modern dental clinic in Sribhumi, Assam offering check-ups, teeth whitening, braces & aligners, implants, painless root canals and kids dentistry.",
+    "Dent-O-Care is a modern dental clinic in Sribhumi, Assam offering check-ups, teeth whitening, braces & aligners, implants, painless root canals and kids dentistry.",
   // City shown in the hero label ("Gentle dentistry in <city>")
   city: "Sribhumi", // TODO: confirm with client
   url: "https://dentocare.in", // your live website address. TODO: confirm real domain
@@ -28,23 +30,27 @@ export const site = {
   contact: {
     phone: "+91 80786 63695",
     phoneLink: "tel:+918078663695", // same number, digits only
-    whatsapp: "+91 80786 63695",
+    whatsapp: "+91 80786 63695", // TODO: confirm the WhatsApp number is the same as the phone
     // WhatsApp number in international format, digits only (used for all WhatsApp links with a message)
     whatsappNumber: "918078663695",
     whatsappLink:
-      "https://wa.me/918078663695?text=Hi%20Dento%20Cure%2C%20I%27d%20like%20to%20book%20an%20appointment.",
+      "https://wa.me/918078663695?text=Hi%20Dent-O-Care%2C%20I%27d%20like%20to%20book%20an%20appointment.",
     email: "hello@dentocare.in",
     address: {
-      street: "Bus Stand, Karimganj–Silchar Road",
-      area: "Opp. Mangaldeep Bhawan, near ASTC Complex, Cherakuri",
+      // Shown as: street, area, city (district), state postalCode
+      street: "Bus stand, Karimganj - Silchar Rd",
+      area: "opposite Mangaldeep Bhawan, near ASTC Complex, Cherakuri",
       city: "Sribhumi",
+      district: "Karimganj",
       state: "Assam",
       postalCode: "788711",
       country: "IN",
     },
-    mapsLink: "https://maps.google.com/?q=Dent-0-Care+Dental+Clinic+ASTC+Complex+Sribhumi+Assam+788711",
+    // TODO: replace with the exact Google Maps share link from the client
+    mapsLink:
+      "https://maps.google.com/?q=Dent-0-Care+Advanced+Multi-speciality+Dental+Clinic%2C+Karimganj+Silchar+Rd%2C+Sribhumi",
     mapsEmbed:
-      "https://www.google.com/maps?q=Dent-0-Care+Dental+Clinic+ASTC+Complex+Sribhumi+Assam+788711&output=embed",
+      "https://www.google.com/maps?q=Dent-0-Care+Advanced+Multi-speciality+Dental+Clinic%2C+Karimganj+Silchar+Rd%2C+Sribhumi&output=embed",
     geo: { latitude: 24.8697, longitude: 92.3561 }, // TODO: confirm exact pin from the Google Maps listing
   },
 
@@ -86,13 +92,13 @@ export const site = {
     whatsappLabel: "WhatsApp",
     // Screen-reader labels (not visible, but important for accessibility)
     aria: {
-      home: "Dent-0-Care — back to top",
+      home: "Dent-O-Care — back to top",
       mainNav: "Main navigation",
       openMenu: "Open menu",
       closeMenu: "Close menu",
       menuTitle: "Menu",
-      call: "Call Dent-0-Care",
-      whatsapp: "Chat with Dent-0-Care on WhatsApp",
+      call: "Call Dent-O-Care",
+      whatsapp: "Chat with Dent-O-Care on WhatsApp",
     },
   },
 
@@ -110,7 +116,7 @@ export const site = {
     callCta: { label: "Call now" },
     image: {
       src: "/images/hero.jpg",
-      alt: "Smiling woman relaxing in a dental chair at Dent-0-Care",
+      alt: "Smiling woman relaxing in a dental chair at Dent-O-Care",
     },
     trust: {
       rating: "5.0", // Google rating
@@ -125,10 +131,11 @@ export const site = {
   // suffix: text after the number, e.g. "+". star: show a small lime star after the number.
   // icon: one of "calendar", "smile", "star", "stethoscope", "tooth", "shield", "award", "users"
   // Heading for the stats row (read by screen readers and search engines, not shown)
-  statsHeading: "Dent-0-Care at a glance",
+  statsHeading: "Dent-O-Care at a glance",
   stats: [
     { value: 12, suffix: "+", label: "Years of experience", icon: "calendar" }, // TODO: confirm with client
-    { value: 8000, suffix: "+", label: "Happy patients", icon: "smile" }, // TODO: confirm with client
+    // TODO: ask the client for his real patient count and years of experience, and update both
+    { value: 35, suffix: "+", label: "5-star reviews", icon: "smile" },
     { value: 5, decimals: 1, suffix: "", star: true, label: "Google rating", icon: "star" },
     { value: 15, suffix: "+", label: "Treatments under one roof", icon: "stethoscope" }, // TODO: confirm with client
   ],
@@ -147,10 +154,10 @@ export const site = {
 
   /* ---------------- About ---------------- */
   about: {
-    eyebrow: "About Dent-0-Care",
+    eyebrow: "About Dent-O-Care",
     // *word* = italic blue accent, | = line break (optional)
     title: "Dentistry that feels *calm,* not clinical",
-    text: "At Dent-0-Care, we take time to listen, explain every step in simple words, and make sure you're comfortable before we begin. No rush, no surprise bills — just honest care for your whole family.",
+    text: "At Dent-O-Care, we take time to listen, explain every step in simple words, and make sure you're comfortable before we begin. No rush, no surprise bills — just honest care for your whole family.",
     points: [
       "Painless treatments with modern equipment",
       "Clear pricing before any treatment starts",
@@ -159,8 +166,8 @@ export const site = {
     // The doctor line uses `doctor` below (name, title, qualifications and photo)
     cta: { label: "Meet the doctor", href: "#doctors" },
     images: [
-      { src: "/images/about-1.jpg", alt: "Dent-0-Care dentist explaining a treatment plan to a smiling patient on a tablet" },
-      { src: "/images/about-2.jpg", alt: "Bright, modern treatment room at Dent-0-Care with a blue dental chair" },
+      { src: "/images/about-1.jpg", alt: "Dent-O-Care dentist explaining a treatment plan to a smiling patient on a tablet" },
+      { src: "/images/about-2.jpg", alt: "Bright, modern treatment room at Dent-O-Care with a blue dental chair" },
     ],
   },
 
@@ -172,7 +179,7 @@ export const site = {
     text: "From routine check-ups to complete smile makeovers — every treatment explained clearly, done gently.",
     whatsappCta: {
       label: "Not sure what you need? Ask us on WhatsApp",
-      message: "Hi Dent-0-Care! I'm not sure which treatment I need. Could you help me?",
+      message: "Hi Dent-O-Care! I'm not sure which treatment I need. Could you help me?",
     },
     // Text used in the treatment popup
     dialog: {
@@ -182,7 +189,7 @@ export const site = {
       bookLabel: "Book this treatment",
       askLabel: "Ask on WhatsApp",
       // {service} is replaced with the treatment name
-      askMessage: "Hi Dent-0-Care! I'd like to know more about {service}.",
+      askMessage: "Hi Dent-O-Care! I'd like to know more about {service}.",
       closeLabel: "Close",
     },
     // id: short name used in links (e.g. ?service=whitening) — letters and dashes only
@@ -344,7 +351,7 @@ export const site = {
     ], // TODO: confirm with client
     // If this photo is missing, an elegant "DM" monogram is shown instead
     photo: "/images/doctor.jpg", // TODO: confirm with client
-    photoAlt: "Dr. Dibyojyoti Majumder, dental surgeon at Dent-0-Care",
+    photoAlt: "Dr. Dibyojyoti Majumder, dental surgeon at Dent-O-Care",
   },
   // Headings and labels for the Doctor section
   doctorSection: {
@@ -490,7 +497,7 @@ export const site = {
     eyebrow: "Book a visit",
     title: "Your healthier *smile* starts here",
     text: "Pick a time that suits you — we'll confirm your appointment on WhatsApp or a quick call.",
-    image: { src: "/images/booking.jpg", alt: "Smiling receptionist welcoming patients at the Dent-0-Care front desk" },
+    image: { src: "/images/booking.jpg", alt: "Smiling receptionist welcoming patients at the Dent-O-Care front desk" },
     // Dark info card on the photo (address, hours and phone come from `contact` and `openingHours`)
     info: {
       addressLabel: "Address",
@@ -523,7 +530,7 @@ export const site = {
       noteOptional: "(optional)",
       notePlaceholder: "e.g. tooth pain on the left side, first visit, nervous patient…",
       submitLabel: "Confirm booking on WhatsApp",
-      privacy: "Your details are only shared with Dent-0-Care to confirm your visit.",
+      privacy: "Your details are only shared with Dent-O-Care to confirm your visit.",
       // Friendly error messages
       errors: {
         name: "Please enter your name",
@@ -537,7 +544,7 @@ export const site = {
     },
     // WhatsApp message. Lines with an empty value (e.g. no note) are left out.
     message: {
-      intro: "Hello Dent-0-Care, I'd like to book an appointment.",
+      intro: "Hello Dent-O-Care, I'd like to book an appointment.",
       name: "Name",
       phone: "Phone",
       treatment: "Treatment",
@@ -562,7 +569,7 @@ export const site = {
       callLabel: "Call now",
     },
     tagline: "Gentle, honest dental care for the whole family.",
-    socialLabel: "Follow Dent-0-Care",
+    socialLabel: "Follow Dent-O-Care",
     quickLinksTitle: "Quick links",
     quickLinks: [
       { label: "Home", href: "#home" },
@@ -575,9 +582,9 @@ export const site = {
     ],
     treatmentsTitle: "Treatments",
     visitTitle: "Visit us",
-    mapTitle: "Map showing the location of Dent-0-Care in Sribhumi",
+    mapTitle: "Map showing the location of Dent-O-Care in Sribhumi",
     directionsLabel: "Get directions",
-    copyright: "© {year} Dent-0-Care. All rights reserved.",
+    copyright: "© {year} Dent-O-Care. All rights reserved.",
     legalLinks: [
       { label: "Privacy policy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
@@ -587,12 +594,12 @@ export const site = {
     medicalNote:
       "Information on this website is for general awareness and is not a substitute for a consultation with a dentist.",
     backToTopLabel: "Back to top",
-    wordmark: "Dent-0-Care",
+    wordmark: "Dent-O-Care",
   },
 
   // Floating WhatsApp button (tablet/desktop)
   quickActions: {
-    whatsappMessage: "Hi Dent-0-Care, I'd like to book an appointment.",
+    whatsappMessage: "Hi Dent-O-Care, I'd like to book an appointment.",
     whatsappLabel: "Chat with us",
   },
 
@@ -608,9 +615,9 @@ export const site = {
   /* ---------------- SEO ---------------- */
   seo: {
     // Browser tab + link previews (WhatsApp, Facebook, X)
-    title: "Dent-0-Care — Gentle Dental Clinic in Sribhumi",
+    title: "Dent-O-Care — Advanced Multi-speciality Dental Clinic in Sribhumi (Karimganj)",
     description:
-      "Painless treatments, clear pricing and friendly care by Dr. Dibyojyoti Majumder. Book your visit at Dent-0-Care, Sribhumi.",
+      "Painless treatments, clear explanations and clean, modern care by Dr. Dibyojyoti Majumder. Near ASTC Complex, Sribhumi. Book on WhatsApp.",
     keywords: [
       "dentist in Sribhumi",
       "dental clinic Sribhumi",
@@ -625,7 +632,7 @@ export const site = {
       url: "/og-image.jpg",
       width: 1200,
       height: 630,
-      alt: "Dent-0-Care — Smile without the fear. Gentle, painless dental care in Sribhumi",
+      alt: "Dent-O-Care — Smile without the fear. Gentle, painless dental care in Sribhumi",
     },
     locale: "en_IN",
   },

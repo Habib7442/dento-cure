@@ -18,7 +18,7 @@ export default function Page() {
       </Link>
       <h1 className="mt-8 font-heading text-[40px] leading-tight font-medium tracking-[-0.03em] text-midnight">Privacy policy</h1>
       <p className="mt-6 text-base leading-relaxed text-body">
-        This is a placeholder privacy policy. Dent-0-Care only uses the details you share (like your name and phone number) to confirm and manage your appointment. The full policy will be added before launch.
+        This is a placeholder privacy policy. Dent-O-Care only uses the details you share (like your name and phone number) to confirm and manage your appointment. The full policy will be added before launch.
       </p>
     </main>
   );

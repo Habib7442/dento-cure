@@ -133,7 +133,7 @@ function InfoCard() {
           <MapPin aria-hidden className={iconClass} />
           <span>
             <span className="sr-only">{booking.info.addressLabel}: </span>
-            {address.street}, {address.area}, {address.city} {address.postalCode}
+            {address.street}, {address.area}, {address.city} ({address.district}), {address.state} {address.postalCode}
           </span>
         </li>
         <li className={rowClass}>

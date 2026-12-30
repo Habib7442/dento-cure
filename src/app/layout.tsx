@@ -72,13 +72,14 @@ const doctorJsonLd = {
   knowsLanguage: site.doctor.languages,
   alumniOf: { "@type": "CollegeOrUniversity", name: site.doctor.college },
   identifier: site.doctor.registrationNumber,
-  worksFor: { "@type": "Dentist", name: site.name, url: site.url },
+  worksFor: { "@type": "Dentist", name: site.fullName, url: site.url },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Dentist",
-  name: site.name,
+  name: site.fullName,
+  alternateName: site.name,
   description: site.description,
   url: site.url,
   image: new URL(site.seo.ogImage.url, site.url).toString(),
@@ -108,7 +109,7 @@ const jsonLd = {
   // Google rating summary from site.ts (TODO: confirm with client — must match the real Google reviews)
   aggregateRating: {
     "@type": "AggregateRating",
-    ratingValue: site.testimonials.summary.rating,
+    ratingValue: site.testimonials.summary.rating.toFixed(1), // "5.0"
     reviewCount: site.testimonials.summary.count,
     bestRating: 5,
   },
