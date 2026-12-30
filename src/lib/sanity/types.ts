@@ -79,7 +79,7 @@ export type GalleryPhoto = {
   _updatedAt: string;
   _rev: string;
   orderRank?: string;
-  image: {
+  image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -103,7 +103,7 @@ export type BeforeAfterCase = {
   treatment?: string;
   duration?: string;
   visits?: string;
-  before: {
+  before?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -111,7 +111,7 @@ export type BeforeAfterCase = {
     alt?: string;
     _type: "image";
   };
-  after: {
+  after?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -134,7 +134,7 @@ export type Service = {
   title: string;
   slug: Slug;
   description: string;
-  icon: {
+  icon?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -165,7 +165,7 @@ export type BookingSection = {
   heading: string;
   accentWord?: string;
   paragraph: string;
-  image: {
+  image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -276,7 +276,7 @@ export type Doctor = {
     _type: "highlight";
     _key: string;
   }>;
-  photo: {
+  photo?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -304,8 +304,8 @@ export type About = {
   heading: string;
   accentWord?: string;
   paragraph: string;
-  points?: Array<string>;
-  mainImage: {
+  points: Array<string>;
+  mainImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -313,7 +313,7 @@ export type About = {
     alt?: string;
     _type: "image";
   };
-  smallImage: {
+  smallImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -329,7 +329,7 @@ export type Stats = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  items?: Array<{
+  items: Array<{
     value: number;
     suffix?: string;
     decimals?: 0 | 1 | 2;
@@ -360,7 +360,7 @@ export type Hero = {
   headlineLine2: string;
   accentWord?: string;
   paragraph: string;
-  image: {
+  image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -380,7 +380,7 @@ export type SeoSettings = {
   title: string;
   description: string;
   siteUrl: string;
-  ogImage: {
+  ogImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -417,7 +417,7 @@ export type ClinicSettings = {
     latitude?: number;
     longitude?: number;
   };
-  openingHours?: Array<{
+  openingHours: Array<{
     day:
       | "Monday"
       | "Tuesday"
@@ -665,7 +665,7 @@ export type ClinicSettingsQueryResult = {
     open: string | null;
     close: string | null;
     byAppointment: boolean | null;
-  }> | null;
+  }>;
   timeSlots: Array<{
     _key: string;
     label: string;
@@ -712,7 +712,7 @@ export type SeoSettingsQueryResult = {
         } | null;
       } | null;
     } | null;
-  };
+  } | null;
 } | null;
 
 // Source: src/lib/sanity/queries.ts
@@ -740,7 +740,7 @@ export type HeroQueryResult = {
         } | null;
       } | null;
     } | null;
-  };
+  } | null;
 } | null;
 
 // Source: src/lib/sanity/queries.ts
@@ -763,7 +763,7 @@ export type StatsQueryResult = {
       | "stethoscope"
       | "tooth"
       | "users";
-  }> | null;
+  }>;
 } | null;
 
 // Source: src/lib/sanity/queries.ts
@@ -774,7 +774,7 @@ export type AboutQueryResult = {
   heading: string;
   accentWord: string | null;
   paragraph: string;
-  points: Array<string> | null;
+  points: Array<string>;
   mainImage: {
     alt: string | null;
     crop: SanityImageCrop | null;
@@ -790,7 +790,7 @@ export type AboutQueryResult = {
         } | null;
       } | null;
     } | null;
-  };
+  } | null;
   smallImage: {
     alt: string | null;
     crop: SanityImageCrop | null;
@@ -806,7 +806,7 @@ export type AboutQueryResult = {
         } | null;
       } | null;
     } | null;
-  };
+  } | null;
 } | null;
 
 // Source: src/lib/sanity/queries.ts
@@ -842,7 +842,7 @@ export type DoctorQueryResult = {
         } | null;
       } | null;
     } | null;
-  };
+  } | null;
   avatar: {
     alt: string | null;
     crop: SanityImageCrop | null;
@@ -913,7 +913,7 @@ export type ServicesQueryResult = {
           } | null;
         } | null;
       } | null;
-    };
+    } | null;
   }>;
 };
 
@@ -951,7 +951,7 @@ export type ResultsQueryResult = {
           } | null;
         } | null;
       } | null;
-    };
+    } | null;
     after: {
       alt: string | null;
       crop: SanityImageCrop | null;
@@ -967,7 +967,7 @@ export type ResultsQueryResult = {
           } | null;
         } | null;
       } | null;
-    };
+    } | null;
   }>;
 };
 
@@ -1025,6 +1025,38 @@ export type FaqQueryResult = {
 };
 
 // Source: src/lib/sanity/queries.ts
+// Variable: galleryQuery
+// Query: {  "section": *[_type == "gallerySection" && _id == "gallerySection"][0]{ eyebrow, heading, accentWord, paragraph },  "items": *[_type == "galleryPhoto" && defined(image.asset)] | order(featured desc, orderRank) {    _id, caption,    image {  alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }}  }}
+export type GalleryQueryResult = {
+  section: {
+    eyebrow: string;
+    heading: string;
+    accentWord: string | null;
+    paragraph: string;
+  } | null;
+  items: Array<{
+    _id: string;
+    caption: string | null;
+    image: {
+      alt: string | null;
+      crop: SanityImageCrop | null;
+      hotspot: SanityImageHotspot | null;
+      asset: {
+        _id: string;
+        url: string;
+        metadata: {
+          lqip: string | null;
+          dimensions: {
+            width: number;
+            height: number;
+          } | null;
+        } | null;
+      };
+    };
+  }>;
+};
+
+// Source: src/lib/sanity/queries.ts
 // Variable: bookingQuery
 // Query: *[_type == "bookingSection" && _id == "bookingSection"][0]{  eyebrow, heading, accentWord, paragraph,  image {  alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }}}
 export type BookingQueryResult = {
@@ -1047,7 +1079,7 @@ export type BookingQueryResult = {
         } | null;
       } | null;
     } | null;
-  };
+  } | null;
 } | null;
 
 // Source: src/lib/sanity/queries.ts
@@ -1069,6 +1101,7 @@ declare global {
     '{\n  "section": *[_type == "resultsSection" && _id == "resultsSection"][0]{ eyebrow, heading, accentWord, paragraph },\n  "cases": *[_type == "beforeAfterCase" && consent == true] | order(orderRank) {\n    _id, title, treatment, duration, visits, secondLabel, layout, isIllustration,\n    before {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n},\n    after {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n}\n  }\n}': ResultsQueryResult;
     '{\n  "section": *[_type == "testimonialsSection" && _id == "testimonialsSection"][0]{ eyebrow, heading, accentWord, paragraph },\n  "items": *[_type == "testimonial" && permission == true] | order(orderRank) {\n    _id, name, treatment, rating, quote, source,\n    photo {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n}\n  }\n}': TestimonialsQueryResult;
     '{\n  "section": *[_type == "faqSection" && _id == "faqSection"][0]{ eyebrow, heading, accentWord, paragraph },\n  "items": *[_type == "faq"] | order(orderRank) { _id, question, answer }\n}': FaqQueryResult;
+    '{\n  "section": *[_type == "gallerySection" && _id == "gallerySection"][0]{ eyebrow, heading, accentWord, paragraph },\n  "items": *[_type == "galleryPhoto" && defined(image.asset)] | order(featured desc, orderRank) {\n    _id, caption,\n    image {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n}\n  }\n}': GalleryQueryResult;
     '*[_type == "bookingSection" && _id == "bookingSection"][0]{\n  eyebrow, heading, accentWord, paragraph,\n  image {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n}\n}': BookingQueryResult;
     '*[!(_id in path("drafts.**")) && !(_type match "sanity.*") && !(_type match "system.*")] | order(_updatedAt desc)[0]._updatedAt': LastUpdatedQueryResult;
   }

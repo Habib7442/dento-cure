@@ -5,6 +5,7 @@ export { About } from "./about";
 export { Services } from "./services";
 export { BeforeAfter } from "./before-after";
 export { Doctors } from "./doctors";
+export { Gallery } from "./gallery";
 export { Process } from "./process";
 export { Testimonials } from "./testimonials";
 export { FAQ } from "./faq";

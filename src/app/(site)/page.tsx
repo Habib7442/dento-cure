@@ -4,6 +4,7 @@ import {
   BeforeAfter,
   Booking,
   Doctors,
+  Gallery,
   FAQ,
   Footer,
   Hero,
@@ -43,6 +44,7 @@ export default async function Home() {
         <Services />
         <BeforeAfter />
         <Doctors />
+        <Gallery />
         <Process />
         <Testimonials />
         <FAQ />

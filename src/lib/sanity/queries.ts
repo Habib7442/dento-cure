@@ -89,6 +89,15 @@ export const faqQuery = defineQuery(`{
   "items": *[_type == "faq"] | order(orderRank) { _id, question, answer }
 }`);
 
+// Featured photos first (the first 8 fill the grid), then the order set in the Studio
+export const galleryQuery = defineQuery(`{
+  "section": *[_type == "gallerySection" && _id == "gallerySection"][0]{ eyebrow, heading, accentWord, paragraph },
+  "items": *[_type == "galleryPhoto" && defined(image.asset)] | order(featured desc, orderRank) {
+    _id, caption,
+    image ${IMAGE}
+  }
+}`);
+
 export const bookingQuery = defineQuery(`*[_type == "bookingSection" && _id == "bookingSection"][0]{
   eyebrow, heading, accentWord, paragraph,
   image ${IMAGE}

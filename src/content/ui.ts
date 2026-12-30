@@ -13,6 +13,7 @@ export const ui = {
       { label: "About", href: "#about" },
       { label: "Services", href: "#services" },
       { label: "Doctor", href: "#doctors" },
+      { label: "Gallery", href: "#gallery" },
       { label: "Reviews", href: "#testimonials" },
       { label: "FAQ", href: "#faq" },
     ],
@@ -100,6 +101,18 @@ export const ui = {
       whatsappLabel: "WhatsApp us",
       whatsappMessage: "Hi, I have a question about a treatment.",
       callLabel: "Call",
+    },
+  },
+
+  gallery: {
+    viewAll: "View all photos",
+    lightbox: {
+      label: "Clinic photos",
+      close: "Close photos",
+      previous: "Previous photo",
+      next: "Next photo",
+      open: "Open photo {n} of {total}",
+      thumbnail: "Show photo {n}",
     },
   },
 

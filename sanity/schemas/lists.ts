@@ -140,7 +140,7 @@ export const beforeAfterCase = defineType({
     select: { title: "title", treatment: "treatment", consent: "consent", media: "after" },
     prepare: ({ title, treatment, consent, media }) => ({
       title,
-      subtitle: `${treatment ?? ""}${consent ? "" : " · ⚠ no consent yet (hidden)"}`,
+      subtitle: consent ? treatment || "Shown on website" : `⚠ Hidden on website until consent is ticked${treatment ? ` · ${treatment}` : ""}`,
       media,
     }),
   },

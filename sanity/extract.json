@@ -445,7 +445,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       },
       "caption": {
         "type": "objectAttribute",
@@ -592,7 +592,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       },
       "after": {
         "type": "objectAttribute",
@@ -646,7 +646,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       },
       "secondLabel": {
         "type": "objectAttribute",
@@ -807,7 +807,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       },
       "tint": {
         "type": "objectAttribute",
@@ -1008,7 +1008,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       }
     }
   },
@@ -1692,7 +1692,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       },
       "avatar": {
         "type": "objectAttribute",
@@ -1821,7 +1821,7 @@
             "type": "string"
           }
         },
-        "optional": true
+        "optional": false
       },
       "mainImage": {
         "type": "objectAttribute",
@@ -1875,7 +1875,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       },
       "smallImage": {
         "type": "objectAttribute",
@@ -1929,7 +1929,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       }
     }
   },
@@ -2086,7 +2086,7 @@
             }
           }
         },
-        "optional": true
+        "optional": false
       }
     }
   },
@@ -2212,7 +2212,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       },
       "trustText": {
         "type": "objectAttribute",
@@ -2331,7 +2331,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       }
     }
   },
@@ -2603,7 +2603,7 @@
             }
           }
         },
-        "optional": true
+        "optional": false
       },
       "timeSlots": {
         "type": "objectAttribute",

@@ -8,6 +8,7 @@ import {
   clinicSettingsQuery,
   doctorQuery,
   faqQuery,
+  galleryQuery,
   heroQuery,
   lastUpdatedQuery,
   processQuery,
@@ -23,6 +24,7 @@ import type {
   ClinicSettingsQueryResult,
   DoctorQueryResult,
   FaqQueryResult,
+  GalleryQueryResult,
   HeroQueryResult,
   LastUpdatedQueryResult,
   ProcessQueryResult,
@@ -71,7 +73,7 @@ function instagramLabel(url: string | null | undefined, fallback: string) {
 const TINTS: Record<string, string> = { softblue: "#BFD3FF", lime: "#E4F7A8", white: "#FFFFFF" };
 
 async function loadAll() {
-  const [clinic, seo, hero, stats, about, doctor, process, services, results, testimonials, faq, booking] = await Promise.all([
+  const [clinic, seo, hero, stats, about, doctor, process, services, results, testimonials, faq, booking, gallery] = await Promise.all([
     // required: a failed request throws (Next keeps the last good page) instead of rendering an empty one
     sanityFetch<ClinicSettingsQueryResult>({ query: clinicSettingsQuery, tags: ["clinicSettings"], required: true }),
     sanityFetch<SeoSettingsQueryResult>({ query: seoSettingsQuery, tags: ["seoSettings"] }),
@@ -85,8 +87,9 @@ async function loadAll() {
     sanityFetch<TestimonialsQueryResult>({ query: testimonialsQuery, tags: ["testimonial", "testimonialsSection"] }),
     sanityFetch<FaqQueryResult>({ query: faqQuery, tags: ["faq", "faqSection"] }),
     sanityFetch<BookingQueryResult>({ query: bookingQuery, tags: ["bookingSection"] }),
+    sanityFetch<GalleryQueryResult>({ query: galleryQuery, tags: ["galleryPhoto", "gallerySection"] }),
   ]);
-  return { clinic, seo, hero, stats, about, doctor, process, services, results, testimonials, faq, booking };
+  return { clinic, seo, hero, stats, about, doctor, process, services, results, testimonials, faq, booking, gallery };
 }
 
 /** Every content type; a change to any of them refreshes the sitemap date. */
@@ -192,6 +195,7 @@ export async function getSiteContent() {
     "#services": Boolean(data.services?.section),
     "#results": Boolean(data.results?.section && data.results.cases.length),
     "#doctors": Boolean(data.doctor),
+    "#gallery": Boolean(data.gallery?.section && data.gallery.items.length),
     "#testimonials": Boolean(data.testimonials?.section && data.testimonials.items.length),
     "#faq": Boolean(data.faq?.section),
     "#booking": Boolean(data.booking),
@@ -363,6 +367,23 @@ export async function getSiteContent() {
           items: data.faq.items.map((f) => ({ question: f.question, answer: f.answer })),
         }
       : null,
+
+    gallery:
+      data.gallery?.section && data.gallery.items.length
+        ? {
+            eyebrow: data.gallery.section.eyebrow,
+            title: headingMarkup(data.gallery.section.heading, data.gallery.section.accentWord),
+            text: data.gallery.section.paragraph ?? "",
+            ...text.gallery,
+            photos: data.gallery.items
+              .map((p, i) => ({
+                id: p._id,
+                caption: p.caption ?? "",
+                image: toCmsImage(p.image, p.caption || `Photo ${i + 1} of the clinic`),
+              }))
+              .filter((p): p is typeof p & { image: NonNullable<typeof p.image> } => Boolean(p.image)),
+          }
+        : null,
 
     booking: data.booking
       ? {
