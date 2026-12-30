@@ -46,7 +46,7 @@ export function TrustBar() {
                     <Icon className="size-5" />
                   </span>
                   <p className="mt-4 flex items-center font-heading text-[36px] leading-none font-semibold tracking-[-0.03em] text-midnight md:text-5xl">
-                    <CountUp value={stat.value} />
+                    <CountUp value={stat.value} decimals={"decimals" in stat ? stat.decimals : undefined} />
                     {stat.suffix}
                     {"star" in stat && stat.star && (
                       <Star aria-hidden className="ml-1.5 size-6 fill-lime text-[#a9c93b] md:size-7" strokeWidth={1.5} />

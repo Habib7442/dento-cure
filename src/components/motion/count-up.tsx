@@ -8,6 +8,8 @@ import { EASE } from "./ease";
 type CountUpProps = {
   /** Final number, e.g. 12, 8000 or 4.9 (decimals are kept). */
   value: number;
+  /** Fixed number of decimals (e.g. 1 shows 5 as "5.0"). Defaults to the decimals in `value`. */
+  decimals?: number;
   /** Seconds. */
   duration?: number;
   className?: string;
@@ -19,12 +21,12 @@ type CountUpProps = {
  * With reduced motion (or if the animation can't run) the final number simply stays.
  * Uses Indian digit grouping (8,000).
  */
-export function CountUp({ value, duration = 1.4, className }: CountUpProps) {
+export function CountUp({ value, decimals: fixedDecimals, duration = 1.4, className }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -80px 0px" });
   const reduce = useReducedMotion();
   const staticMode = useStaticMode(); // ?static=1: keep the final number
-  const decimals = (String(value).split(".")[1] ?? "").length;
+  const decimals = fixedDecimals ?? (String(value).split(".")[1] ?? "").length;
   const final = value.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
   useEffect(() => {

@@ -124,9 +124,10 @@ export function Testimonials() {
                   <div className="flex items-center gap-4">
                     <CountUp
                       value={summary.rating}
+                      decimals={1}
                       className="font-heading text-[48px] leading-none font-medium tracking-[-0.03em] text-white md:text-[64px]"
                     />
-                    <Stars className="size-5" label={`${summary.rating} out of 5`} />
+                    <Stars className="size-5" label={`${summary.rating.toFixed(1)} out of 5`} />
                   </div>
                   <p className="mt-3 flex items-center gap-2 text-[15px] text-white/70">
                     <GoogleMark className="size-4 shrink-0" />

@@ -59,7 +59,7 @@ export function BackToTop() {
   );
 }
 
-/** Huge faint "Dento Cure" at the bottom of the card, cut off by the card edge */
+/** Huge faint "Dent-0-Care" at the bottom of the card, cut off by the card edge */
 export function Wordmark() {
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
   return (
@@ -69,7 +69,7 @@ export function Wordmark() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={reduce ? { duration: 0 } : { duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        className="font-heading text-[21.7cqw] leading-none font-semibold tracking-[-0.045em] whitespace-nowrap text-white/[0.06] select-none"
+        className="font-heading text-[19.3cqw] leading-none font-semibold tracking-[-0.045em] whitespace-nowrap text-white/[0.06] select-none"
       >
         {site.footer.wordmark}
       </motion.p>

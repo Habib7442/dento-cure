@@ -151,7 +151,8 @@ export async function Footer() {
                 <p className="flex gap-3">
                   <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-lime" />
                   <a href={contact.whatsappLink} {...external} className="focus-ring rounded-sm transition-colors hover:text-lime">
-                    {contact.whatsapp}
+                    {/* Same number as the phone line above? Then don't repeat it */}
+                    {contact.whatsapp === contact.phone ? site.quickActions.whatsappLabel : contact.whatsapp}
                   </a>
                 </p>
                 <p className="flex gap-3">

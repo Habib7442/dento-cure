@@ -13,40 +13,39 @@
 
 export const site = {
   /* ---------------- Clinic basics ---------------- */
-  name: "Dento Cure",
-  shortName: "Dento Cure",
+  name: "Dent-0-Care",
+  shortName: "Dent-0-Care",
   tagline: "Modern, gentle dentistry for the whole family",
   description:
-    "Dento Cure is a modern dental clinic in Sribhumi, Assam offering check-ups, teeth whitening, braces & aligners, implants, painless root canals and kids dentistry.",
+    "Dent-0-Care is a modern dental clinic in Sribhumi, Assam offering check-ups, teeth whitening, braces & aligners, implants, painless root canals and kids dentistry.",
   // City shown in the hero label ("Gentle dentistry in <city>")
   city: "Sribhumi", // TODO: confirm with client
-  url: "https://dentocure.in", // your live website address. TODO: confirm real domain
+  url: "https://dentocare.in", // your live website address. TODO: confirm real domain
   established: "2012", // TODO: confirm with client
   priceRange: "₹₹",
 
   /* ---------------- Contact ---------------- */
   contact: {
-    phone: "+91 98765 43210", // TODO: confirm with client
-    phoneLink: "tel:+919876543210", // TODO: confirm with client (same number, digits only)
+    phone: "+91 80786 63695",
+    phoneLink: "tel:+918078663695", // same number, digits only
     whatsapp: "+91 80786 63695",
     // WhatsApp number in international format, digits only (used for all WhatsApp links with a message)
     whatsappNumber: "918078663695",
     whatsappLink:
       "https://wa.me/918078663695?text=Hi%20Dento%20Cure%2C%20I%27d%20like%20to%20book%20an%20appointment.",
-    email: "hello@dentocure.in",
-    // DEMO ADDRESS — TODO: replace with the real clinic address, map links and coordinates (below)
+    email: "hello@dentocare.in",
     address: {
-      street: "1st Floor, Demo Complex, Main Road",
-      area: "Near Station Road",
+      street: "Bus Stand, Karimganj–Silchar Road",
+      area: "Opp. Mangaldeep Bhawan, near ASTC Complex, Cherakuri",
       city: "Sribhumi",
       state: "Assam",
-      postalCode: "788710",
+      postalCode: "788711",
       country: "IN",
     },
-    mapsLink: "https://maps.google.com/?q=Sribhumi+Assam+788710",
+    mapsLink: "https://maps.google.com/?q=Dent-0-Care+Dental+Clinic+ASTC+Complex+Sribhumi+Assam+788711",
     mapsEmbed:
-      "https://www.google.com/maps?q=Sribhumi+Assam+788710&output=embed",
-    geo: { latitude: 24.8697, longitude: 92.3561 },
+      "https://www.google.com/maps?q=Dent-0-Care+Dental+Clinic+ASTC+Complex+Sribhumi+Assam+788711&output=embed",
+    geo: { latitude: 24.8697, longitude: 92.3561 }, // TODO: confirm exact pin from the Google Maps listing
   },
 
   /* ---------------- Opening hours ---------------- */
@@ -54,18 +53,17 @@ export const site = {
   // (closed days), the time slots and Google's schema all read from this list.
   // Times are 24-hour "HH:MM". A closed day: { day: "Monday", closed: true }
   // byAppointment: true adds "(by appointment)" after the time.
-  // TODO: confirm with client
   openingHours: {
     closedLabel: "Closed",
     byAppointmentLabel: "by appointment",
     days: [
-      { day: "Monday", open: "09:00", close: "20:00" },
-      { day: "Tuesday", open: "09:00", close: "20:00" },
-      { day: "Wednesday", open: "09:00", close: "20:00" },
-      { day: "Thursday", open: "09:00", close: "20:00" },
-      { day: "Friday", open: "09:00", close: "20:00" },
-      { day: "Saturday", open: "09:00", close: "20:00" },
-      { day: "Sunday", open: "10:00", close: "13:00", byAppointment: true }, // TODO: confirm with client
+      { day: "Monday", open: "09:30", close: "20:00" },
+      { day: "Tuesday", open: "09:30", close: "20:00" },
+      { day: "Wednesday", open: "09:30", close: "20:00" },
+      { day: "Thursday", open: "09:30", close: "20:00" },
+      { day: "Friday", open: "09:30", close: "20:00" },
+      { day: "Saturday", open: "09:30", close: "20:00" },
+      { day: "Sunday", closed: true },
     ] as (
       | { day: string; open: string; close: string; byAppointment?: boolean; closed?: false }
       | { day: string; closed: true; open?: undefined; close?: undefined; byAppointment?: undefined }
@@ -88,13 +86,13 @@ export const site = {
     whatsappLabel: "WhatsApp",
     // Screen-reader labels (not visible, but important for accessibility)
     aria: {
-      home: "Dento Cure — back to top",
+      home: "Dent-0-Care — back to top",
       mainNav: "Main navigation",
       openMenu: "Open menu",
       closeMenu: "Close menu",
       menuTitle: "Menu",
-      call: "Call Dento Cure",
-      whatsapp: "Chat with Dento Cure on WhatsApp",
+      call: "Call Dent-0-Care",
+      whatsapp: "Chat with Dent-0-Care on WhatsApp",
     },
   },
 
@@ -112,27 +110,26 @@ export const site = {
     callCta: { label: "Call now" },
     image: {
       src: "/images/hero.jpg",
-      alt: "Smiling woman relaxing in a dental chair at Dento Cure",
+      alt: "Smiling woman relaxing in a dental chair at Dent-0-Care",
     },
     trust: {
-      rating: "4.9", // TODO: confirm with client (real Google rating)
-      // TODO: confirm with client (patient count — the stats below say 8,000+, make them match)
-      text: "from 1,200+ happy patients",
+      rating: "5.0", // Google rating
+      text: "from 35 Google reviews",
       // The avatars are the first 3 people in testimonials (their photo, or their initials if the photo is missing)
       avatarCount: 3,
     },
   },
 
   /* ---------------- Trust bar / stats ---------------- */
-  // value: the number (it counts up from 0). Decimals like 4.9 are kept.
+  // value: the number (it counts up from 0). Decimals like 4.9 are kept; decimals: 1 shows 5 as "5.0".
   // suffix: text after the number, e.g. "+". star: show a small lime star after the number.
   // icon: one of "calendar", "smile", "star", "stethoscope", "tooth", "shield", "award", "users"
   // Heading for the stats row (read by screen readers and search engines, not shown)
-  statsHeading: "Dento Cure at a glance",
+  statsHeading: "Dent-0-Care at a glance",
   stats: [
     { value: 12, suffix: "+", label: "Years of experience", icon: "calendar" }, // TODO: confirm with client
     { value: 8000, suffix: "+", label: "Happy patients", icon: "smile" }, // TODO: confirm with client
-    { value: 4.9, suffix: "", star: true, label: "Google rating", icon: "star" }, // TODO: confirm with client
+    { value: 5, decimals: 1, suffix: "", star: true, label: "Google rating", icon: "star" },
     { value: 15, suffix: "+", label: "Treatments under one roof", icon: "stethoscope" }, // TODO: confirm with client
   ],
 
@@ -150,10 +147,10 @@ export const site = {
 
   /* ---------------- About ---------------- */
   about: {
-    eyebrow: "About Dento Cure",
+    eyebrow: "About Dent-0-Care",
     // *word* = italic blue accent, | = line break (optional)
     title: "Dentistry that feels *calm,* not clinical",
-    text: "At Dento Cure, we take time to listen, explain every step in simple words, and make sure you're comfortable before we begin. No rush, no surprise bills — just honest care for your whole family.",
+    text: "At Dent-0-Care, we take time to listen, explain every step in simple words, and make sure you're comfortable before we begin. No rush, no surprise bills — just honest care for your whole family.",
     points: [
       "Painless treatments with modern equipment",
       "Clear pricing before any treatment starts",
@@ -162,8 +159,8 @@ export const site = {
     // The doctor line uses `doctor` below (name, title, qualifications and photo)
     cta: { label: "Meet the doctor", href: "#doctors" },
     images: [
-      { src: "/images/about-1.jpg", alt: "Dento Cure dentist explaining a treatment plan to a smiling patient on a tablet" },
-      { src: "/images/about-2.jpg", alt: "Bright, modern treatment room at Dento Cure with a blue dental chair" },
+      { src: "/images/about-1.jpg", alt: "Dent-0-Care dentist explaining a treatment plan to a smiling patient on a tablet" },
+      { src: "/images/about-2.jpg", alt: "Bright, modern treatment room at Dent-0-Care with a blue dental chair" },
     ],
   },
 
@@ -175,7 +172,7 @@ export const site = {
     text: "From routine check-ups to complete smile makeovers — every treatment explained clearly, done gently.",
     whatsappCta: {
       label: "Not sure what you need? Ask us on WhatsApp",
-      message: "Hi Dento Cure! I'm not sure which treatment I need. Could you help me?",
+      message: "Hi Dent-0-Care! I'm not sure which treatment I need. Could you help me?",
     },
     // Text used in the treatment popup
     dialog: {
@@ -185,7 +182,7 @@ export const site = {
       bookLabel: "Book this treatment",
       askLabel: "Ask on WhatsApp",
       // {service} is replaced with the treatment name
-      askMessage: "Hi Dento Cure! I'd like to know more about {service}.",
+      askMessage: "Hi Dent-0-Care! I'd like to know more about {service}.",
       closeLabel: "Close",
     },
     // id: short name used in links (e.g. ?service=whitening) — letters and dashes only
@@ -347,7 +344,7 @@ export const site = {
     ], // TODO: confirm with client
     // If this photo is missing, an elegant "DM" monogram is shown instead
     photo: "/images/doctor.jpg", // TODO: confirm with client
-    photoAlt: "Dr. Dibyojyoti Majumder, dental surgeon at Dento Cure",
+    photoAlt: "Dr. Dibyojyoti Majumder, dental surgeon at Dent-0-Care",
   },
   // Headings and labels for the Doctor section
   doctorSection: {
@@ -385,10 +382,10 @@ export const site = {
     title: "Smiles that *speak* for themselves",
     // Rating summary (left column + Google schema)
     summary: {
-      rating: 4.9, // TODO: confirm with client (real Google rating)
-      count: 1200, // TODO: confirm with client (real number of Google reviews)
-      countLabel: "from {count}+ Google reviews", // {count} becomes 1,200
-      link: "https://g.page/dentocure/review", // TODO: confirm with client (Google reviews link)
+      rating: 5, // Google rating (shown as 5.0)
+      count: 35, // number of Google reviews
+      countLabel: "from {count} Google reviews", // {count} becomes 35
+      link: "https://g.page/dentocare/review", // TODO: confirm with client (Google reviews link)
       linkLabel: "Read reviews on Google",
     },
     labels: {
@@ -493,7 +490,7 @@ export const site = {
     eyebrow: "Book a visit",
     title: "Your healthier *smile* starts here",
     text: "Pick a time that suits you — we'll confirm your appointment on WhatsApp or a quick call.",
-    image: { src: "/images/booking.jpg", alt: "Smiling receptionist welcoming patients at the Dento Cure front desk" },
+    image: { src: "/images/booking.jpg", alt: "Smiling receptionist welcoming patients at the Dent-0-Care front desk" },
     // Dark info card on the photo (address, hours and phone come from `contact` and `openingHours`)
     info: {
       addressLabel: "Address",
@@ -515,10 +512,10 @@ export const site = {
       datePlaceholder: "Pick a date",
       timeLabel: "Preferred time",
       // 24-hour times. A slot is only offered on days when at least half of it falls
-      // inside `openingHours` (so on Sunday 10:00–13:00 only "Morning" can be picked).
+      // inside `openingHours` (closed days, like Sunday, can't be picked in the calendar at all).
       // TODO: confirm with client
       timeSlots: [
-        { id: "morning", label: "Morning", start: "09:00", end: "12:00" },
+        { id: "morning", label: "Morning", start: "09:30", end: "12:00" },
         { id: "afternoon", label: "Afternoon", start: "12:00", end: "16:00" },
         { id: "evening", label: "Evening", start: "16:00", end: "20:00" },
       ],
@@ -526,7 +523,7 @@ export const site = {
       noteOptional: "(optional)",
       notePlaceholder: "e.g. tooth pain on the left side, first visit, nervous patient…",
       submitLabel: "Confirm booking on WhatsApp",
-      privacy: "Your details are only shared with Dento Cure to confirm your visit.",
+      privacy: "Your details are only shared with Dent-0-Care to confirm your visit.",
       // Friendly error messages
       errors: {
         name: "Please enter your name",
@@ -540,7 +537,7 @@ export const site = {
     },
     // WhatsApp message. Lines with an empty value (e.g. no note) are left out.
     message: {
-      intro: "Hello Dento Cure, I'd like to book an appointment.",
+      intro: "Hello Dent-0-Care, I'd like to book an appointment.",
       name: "Name",
       phone: "Phone",
       treatment: "Treatment",
@@ -565,7 +562,7 @@ export const site = {
       callLabel: "Call now",
     },
     tagline: "Gentle, honest dental care for the whole family.",
-    socialLabel: "Follow Dento Cure",
+    socialLabel: "Follow Dent-0-Care",
     quickLinksTitle: "Quick links",
     quickLinks: [
       { label: "Home", href: "#home" },
@@ -578,9 +575,9 @@ export const site = {
     ],
     treatmentsTitle: "Treatments",
     visitTitle: "Visit us",
-    mapTitle: "Map showing the location of Dento Cure in Sribhumi",
+    mapTitle: "Map showing the location of Dent-0-Care in Sribhumi",
     directionsLabel: "Get directions",
-    copyright: "© {year} Dento Cure. All rights reserved.",
+    copyright: "© {year} Dent-0-Care. All rights reserved.",
     legalLinks: [
       { label: "Privacy policy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
@@ -590,30 +587,30 @@ export const site = {
     medicalNote:
       "Information on this website is for general awareness and is not a substitute for a consultation with a dentist.",
     backToTopLabel: "Back to top",
-    wordmark: "Dento Cure",
+    wordmark: "Dent-0-Care",
   },
 
   // Floating WhatsApp button (tablet/desktop)
   quickActions: {
-    whatsappMessage: "Hi Dento Cure, I'd like to book an appointment.",
+    whatsappMessage: "Hi Dent-0-Care, I'd like to book an appointment.",
     whatsappLabel: "Chat with us",
   },
 
   /* ---------------- Social links ---------------- */
   // Leave href empty ("") to hide an icon. icon: "instagram" | "facebook" | "youtube" | "maps"
   social: [
-    { label: "Instagram", icon: "instagram", href: "https://instagram.com/dentocure" }, // TODO: confirm with client
-    { label: "Facebook", icon: "facebook", href: "https://facebook.com/dentocure" }, // TODO: confirm with client
-    { label: "YouTube", icon: "youtube", href: "https://youtube.com/@dentocure" }, // TODO: confirm with client
-    { label: "Google Maps", icon: "maps", href: "https://g.page/dentocure" }, // TODO: confirm with client
+    { label: "Instagram", icon: "instagram", href: "https://instagram.com/dentocare" }, // TODO: confirm with client
+    { label: "Facebook", icon: "facebook", href: "https://facebook.com/dentocare" }, // TODO: confirm with client
+    { label: "YouTube", icon: "youtube", href: "https://youtube.com/@dentocare" }, // TODO: confirm with client
+    { label: "Google Maps", icon: "maps", href: "https://g.page/dentocare" }, // TODO: confirm with client
   ],
 
   /* ---------------- SEO ---------------- */
   seo: {
     // Browser tab + link previews (WhatsApp, Facebook, X)
-    title: "Dento Cure — Gentle Dental Clinic in Sribhumi",
+    title: "Dent-0-Care — Gentle Dental Clinic in Sribhumi",
     description:
-      "Painless treatments, clear pricing and friendly care by Dr. Dibyojyoti Majumder. Book your visit at Dento Cure, Sribhumi.",
+      "Painless treatments, clear pricing and friendly care by Dr. Dibyojyoti Majumder. Book your visit at Dent-0-Care, Sribhumi.",
     keywords: [
       "dentist in Sribhumi",
       "dental clinic Sribhumi",
@@ -628,7 +625,7 @@ export const site = {
       url: "/og-image.jpg",
       width: 1200,
       height: 630,
-      alt: "Dento Cure — Smile without the fear. Gentle, painless dental care in Sribhumi",
+      alt: "Dent-0-Care — Smile without the fear. Gentle, painless dental care in Sribhumi",
     },
     locale: "en_IN",
   },

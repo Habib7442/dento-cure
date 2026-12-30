@@ -43,7 +43,7 @@ const schema = z.object({
   time: z.string().min(1, f.errors.time),
   note: z.string().max(500, f.errors.note).optional(),
 }).refine(
-  // The chosen time of day must be open on the chosen date (e.g. Sunday: mornings only)
+  // The chosen time of day must be open on the chosen date
   (v) => {
     const slot = f.timeSlots.find((s) => s.id === v.time);
     return !slot || isSlotAvailable(slot, v.date);
@@ -416,7 +416,7 @@ function BookingForm({ reduce }: { reduce: boolean }) {
                               onSelect={(d) => {
                                 field.onChange(d);
                                 if (d) setDateOpen(false);
-                                // Clear a time of day that isn't offered on the new date (e.g. evening on Sunday)
+                                // Clear a time of day that isn't offered on the new date
                                 const slot = f.timeSlots.find((s) => s.id === form.getValues("time"));
                                 if (d && slot && !isSlotAvailable(slot, d)) {
                                   form.setValue("time", "", { shouldValidate: form.formState.isSubmitted });
