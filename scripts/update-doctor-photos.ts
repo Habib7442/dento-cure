@@ -1,8 +1,9 @@
 /**
- * One-off: replace the doctor's photo and avatar in Sanity, then delete the old image assets
- * if nothing uses them anymore. Changes only the "doctor" document's photo and avatar fields.
+ * One-off: replace the doctor's photo (and optionally the avatar) in Sanity.
+ * Changes only the "doctor" document's photo and avatar fields.
+ * With --delete-old, the previous assets are removed from the media library if nothing uses them.
  *
- *   npx tsx scripts/update-doctor-photos.ts <photo.webp> <avatar.webp>
+ *   npx tsx scripts/update-doctor-photos.ts <photo> [avatar] [--delete-old]
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -21,15 +22,17 @@ async function upload(file: string) {
 }
 
 async function main() {
-  const [photoFile, avatarFile] = process.argv.slice(2);
-  if (!photoFile || !avatarFile) throw new Error("Usage: tsx scripts/update-doctor-photos.ts <photo> <avatar>");
+  const args = process.argv.slice(2);
+  const deleteOld = args.includes("--delete-old");
+  const [photoFile, avatarFile] = args.filter((a) => !a.startsWith("--"));
+  if (!photoFile) throw new Error("Usage: tsx scripts/update-doctor-photos.ts <photo> [avatar] [--delete-old]");
 
   const before = await client.fetch<{ photo?: string; avatar?: string }>(
     `*[_id == "doctor"][0]{ "photo": photo.asset._ref, "avatar": avatar.asset._ref }`,
   );
 
   const photoId = await upload(path.resolve(photoFile));
-  const avatarId = await upload(path.resolve(avatarFile));
+  const avatarId = avatarFile ? await upload(path.resolve(avatarFile)) : undefined;
 
   await client
     .patch("doctor")
@@ -38,17 +41,18 @@ async function main() {
         _type: "image",
         asset: { _type: "reference", _ref: photoId },
         alt: ALT,
-        // Focus on his face: top-centre, about 30% from the top
-        hotspot: { _type: "sanity.imageHotspot", x: 0.5, y: 0.3, width: 0.5, height: 0.4 },
+        // Focus on his face (used by Studio previews; the site frames it with object-position)
+        hotspot: { _type: "sanity.imageHotspot", x: 0.5, y: 0.45, width: 0.4, height: 0.3 },
         crop: { _type: "sanity.imageCrop", top: 0, bottom: 0, left: 0, right: 0 },
       },
-      avatar: { _type: "image", asset: { _type: "reference", _ref: avatarId }, alt: ALT },
+      ...(avatarId && { avatar: { _type: "image", asset: { _type: "reference", _ref: avatarId }, alt: ALT } }),
     })
     .commit();
   console.log("doctor document updated");
 
-  // Remove the previous assets from the media library, but only if nothing else uses them
-  for (const old of [before.photo, before.avatar]) {
+  // Remove the previous assets from the media library, but only if asked and nothing else uses them
+  if (!deleteOld) return;
+  for (const old of [before.photo, avatarId && before.avatar]) {
     if (!old || old === photoId || old === avatarId) continue;
     const refs = await client.fetch<number>(`count(*[references($id)])`, { id: old });
     if (refs === 0) {

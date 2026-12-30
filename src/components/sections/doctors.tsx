@@ -70,15 +70,15 @@ export function Doctors() {
           viewport={VIEWPORT}
           transition={reduce ? { duration: 0 } : { duration: 1.1, delay: 0.15, ease: EASE }}
           // bg = the portrait's soft blue backdrop, so there's no visible edge while it loads
-          className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#A8C7F8] md:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[480px]"
+          className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#EEF0F2] md:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[480px]"
         >
           <SiteImage
             image={doctor.photo}
             sizes="(min-width: 1120px) 450px, (min-width: 1024px) 42vw, 100vw"
-            className="absolute inset-0 bg-[#A8C7F8]"
+            className="absolute inset-0 bg-[#EEF0F2]"
             // Face well above the experience strip; tablets show a wide 16:10 crop, so a bit higher there
             ignoreHotspot
-            imageClassName="object-[center_25%] md:object-[center_15%] lg:object-[center_25%]"
+            imageClassName="object-[center_30%]"
             fallback={
               <div className="flex flex-col items-center pb-16 text-center">
                 <span className="font-accent text-[96px] leading-none text-midnight italic md:text-[120px]">
