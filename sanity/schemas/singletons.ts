@@ -140,7 +140,13 @@ export const clinicSettings = defineType({
       type: "array",
       group: "hours",
       description: "One line per day, Monday to Sunday. Times are 24-hour, e.g. 09:30 and 20:00.",
-      validation: (rule) => rule.length(7).error("Please keep exactly 7 days (Monday to Sunday)"),
+      validation: (rule) => [
+        rule.required().length(7).error("Please keep exactly 7 days (Monday to Sunday)"),
+        rule.custom((days: { day?: string }[] | undefined) => {
+          const set = new Set((days ?? []).map((d) => d.day));
+          return WEEKDAYS.every((d) => set.has(d)) ? true : "Each day from Monday to Sunday must appear once";
+        }),
+      ],
       of: [
         defineArrayMember({
           type: "object",
@@ -401,7 +407,7 @@ export const stats = defineType({
       title: "Numbers",
       type: "array",
       description: "The 4 numbers below the hero. " + CONFIRM_NOTE,
-      validation: (rule) => rule.length(4).error("Please keep exactly 4 numbers"),
+      validation: (rule) => rule.required().length(4).error("Please keep exactly 4 numbers"),
       of: [
         defineArrayMember({
           type: "object",
@@ -453,7 +459,7 @@ export const about = defineType({
       title: "Checklist points",
       type: "array",
       of: [{ type: "string", validation: (rule) => rule.max(60) }],
-      validation: (rule) => rule.length(3).error("Please keep exactly 3 points"),
+      validation: (rule) => rule.required().length(3).error("Please keep exactly 3 points"),
     }),
     imageField({ name: "mainImage", title: "Main photo" }),
     imageField({ name: "smallImage", title: "Small photo", description: "The smaller photo overlapping the main one." }),

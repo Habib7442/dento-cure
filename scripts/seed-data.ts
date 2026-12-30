@@ -43,7 +43,7 @@ export const site = {
       "https://maps.google.com/?cid=8551660191525723291",
     mapsEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1036604.1750225328!2d91.4020259144983!3d25.567242249227906!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3751d3a560dc9eb3%3A0x76ad99a2b3bd5c9b!2sDENT-0-CARE%20Advanced%20Multi-speciality%20Dental%20Clinic%20by%20Dr.Dibyojyoti%20Majumder!5e0!3m2!1sen!2sin!4v1798642642540!5m2!1sen!2sin",
-    geo: { latitude: 24.8697, longitude: 92.3561 },
+    geo: { latitude: 24.8588213, longitude: 92.3776229 },
   },
 
   /* ---------------- Opening hours ---------------- */

@@ -24,7 +24,12 @@ export function imageField({ name, title, description, required = true, group, h
     hidden,
     description: description ?? "Click “Edit” on the image to choose the most important area (it stays visible when the photo is cropped).",
     options: { hotspot: true },
-    validation: required ? (rule) => rule.required().error("Please add a photo") : undefined,
+    validation: required
+      ? (rule) =>
+          rule
+            .custom((value: { asset?: { _ref?: string } } | undefined) => (value?.asset?._ref ? true : "Please add a photo"))
+            .error()
+      : undefined,
     fields: [
       defineField({
         name: "alt",

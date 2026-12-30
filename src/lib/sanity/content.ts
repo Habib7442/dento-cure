@@ -51,7 +51,8 @@ export function headingMarkup(heading: string | null | undefined, accentWord?: s
   if (word) {
     const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     // Keep punctuation right after the word in the accent too ("*calm,*"), as before
-    text = text.replace(new RegExp(`(${escaped}[,.!?;:]*)`, "i"), "*$1*");
+    // Whole words only ("smile" must not match inside "smiles"); \\p{L}\\p{N} so it works beyond ASCII
+    text = text.replace(new RegExp(`(?<![\\p{L}\\p{N}])(${escaped}[,.!?;:]*)(?![\\p{L}\\p{N}])`, "iu"), "*$1*");
   }
   return text;
 }
@@ -71,7 +72,8 @@ const TINTS: Record<string, string> = { softblue: "#BFD3FF", lime: "#E4F7A8", wh
 
 async function loadAll() {
   const [clinic, seo, hero, stats, about, doctor, process, services, results, testimonials, faq, booking] = await Promise.all([
-    sanityFetch<ClinicSettingsQueryResult>({ query: clinicSettingsQuery, tags: ["clinicSettings"] }),
+    // required: a failed request throws (Next keeps the last good page) instead of rendering an empty one
+    sanityFetch<ClinicSettingsQueryResult>({ query: clinicSettingsQuery, tags: ["clinicSettings"], required: true }),
     sanityFetch<SeoSettingsQueryResult>({ query: seoSettingsQuery, tags: ["seoSettings"] }),
     sanityFetch<HeroQueryResult>({ query: heroQuery, tags: ["hero"] }),
     sanityFetch<StatsQueryResult>({ query: statsQuery, tags: ["stats"] }),

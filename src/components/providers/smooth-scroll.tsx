@@ -52,7 +52,14 @@ function AnchorLinks() {
 
     // Opened with an old link like /#faq: go to that section, then drop the "#faq" from the address bar
     if (window.location.hash) {
-      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      const raw = window.location.hash.slice(1);
+      let id = raw;
+      try {
+        id = decodeURIComponent(raw);
+      } catch {
+        // Malformed escape like "#%E0": use the fragment as it is
+      }
+      const target = document.getElementById(id);
       if (target) lenis.scrollTo(target, { immediate: true });
       removeHash();
     }

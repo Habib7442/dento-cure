@@ -2,7 +2,7 @@
  * One-time import of the original website content (scripts/seed-data.ts) into Sanity.
  * It has already run: Sanity is now the source of truth, edit content in /studio.
  *
- *   npm run seed -- "<path to the dentocure-images folder>"
+ *   npm run seed -- "<path to the dentocure-images folder>" [--with-patient-photos]
  *
  * - Uploads the images from /public and from the clinic's photo folder (about, doctor,
  *   gallery, results). Sanity skips files it already has.
@@ -33,7 +33,13 @@ type ImageValue = { _type: "image"; asset: { _type: "reference"; _ref: string };
 const uploaded = new Map<string, string>();
 
 // The clinic's real photos (about, doctor, gallery, results), passed as the first argument
-const photosDir = process.argv[2] ? path.resolve(process.argv[2]) : undefined;
+const args = process.argv.slice(2);
+const photosArg = args.find((a) => !a.startsWith("--"));
+const photosDir = photosArg ? path.resolve(photosArg) : undefined;
+// Real patients' before/after photos. Sanity image URLs are public to anyone who has the link
+// (dataset privacy, the consent box and the website filter don't change that), so they are only
+// uploaded when the patients' approval is confirmed and the flag is passed.
+const withPatientPhotos = args.includes("--with-patient-photos");
 
 /**
  * Uploads a file once and returns an image field value (or undefined if it failed).
@@ -114,6 +120,7 @@ docs.push({
   },
   mapsLink: contact.mapsLink,
   mapsEmbed: contact.mapsEmbed,
+  geo: { latitude: contact.geo.latitude, longitude: contact.geo.longitude },
   openingHours: site.openingHours.days.map((d) => ({
     _key: key(d.day),
     _type: "dayHours",
@@ -276,6 +283,7 @@ const realCases = [
 ] as const;
 const caseRanks = ranks(realCases.length + site.results.cases.length);
 for (const [i, c] of realCases.entries()) {
+  if (!withPatientPhotos) break;
   docs.push({
     _id: `case-real-${c.n}`,
     _type: "beforeAfterCase",
