@@ -6,20 +6,27 @@ import { ArrowLeft, ArrowRight, ExternalLink, Quote, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CountUp, EASE, FadeUp, TextReveal, VIEWPORT } from "@/components/motion";
 import { SiteImage } from "@/components/shared/site-image";
-import { site } from "@/content/site";
+import { useSite } from "@/components/providers/site-content";
+import type { SiteContent } from "@/lib/sanity/content";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { initials } from "@/lib/initials";
 import { useStaticMode } from "@/lib/static-mode";
 import { cn } from "@/lib/utils";
 
-const { testimonials } = site;
-const { summary, labels, items } = testimonials;
-type Review = (typeof items)[number];
+type TestimonialsContent = NonNullable<SiteContent["testimonials"]>;
+type Review = TestimonialsContent["items"][number];
 
 const AUTOPLAY_SECONDS = 6;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Testimonials() {
+  const { testimonials } = useSite();
+  if (!testimonials) return null;
+  return <TestimonialsSection testimonials={testimonials} />;
+}
+
+function TestimonialsSection({ testimonials }: { testimonials: TestimonialsContent }) {
+  const { summary, labels, items } = testimonials;
   // Hydration-safe reduced-motion check (no autoplay, instant changes)
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
   // Screenshot mode (?static=1): no autoplay, the first review stays put
@@ -69,7 +76,7 @@ export function Testimonials() {
       },
     });
     return () => controls.stop();
-  }, [running, index, progress]);
+  }, [running, index, progress, items.length]);
 
   // Touch swipe (horizontal only; vertical swipes still scroll the page)
   function onPointerDown(e: React.PointerEvent) {
@@ -223,7 +230,7 @@ export function Testimonials() {
                         <button
                           type="button"
                           onClick={() => goTo(i)}
-                          aria-label={labels.showReview.replace("{name}", r.name)}
+                          aria-label={labels.showReview.replace("{person}", r.name)}
                           aria-current={i === index ? "true" : undefined}
                           className={cn(
                             "focus-ring block rounded-full border-2 border-midnight transition-[opacity,box-shadow] duration-300",
@@ -286,7 +293,7 @@ function Avatar({ review, size, textSize }: { review: Review; size: string; text
   }
   return (
     <SiteImage
-      src={review.photo}
+      image={review.photo}
       alt=""
       sizes="56px"
       className={cn("shrink-0 rounded-full", size)}

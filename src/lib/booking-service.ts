@@ -16,7 +16,7 @@ const EVENT = "booking-service-change";
 export function selectServiceForBooking(serviceId: string) {
   const url = new URL(window.location.href);
   url.searchParams.set(SERVICE_PARAM, serviceId);
-  url.hash = "booking";
+  url.hash = ""; // the page scrolls to the form itself; keep the address bar free of "#booking"
   history.replaceState(history.state, "", url);
   window.dispatchEvent(new Event(EVENT));
 }

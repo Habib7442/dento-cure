@@ -3,11 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
-import { site } from "@/content/site";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { whatsappUrl } from "@/lib/whatsapp";
-
-const { quickActions: qa } = site;
 
 /** Gap (px) before the footer's top edge reaches the screen: the button is already gone by then */
 const FOOTER_GAP = 80;
@@ -44,11 +40,10 @@ function useFloatingZone() {
  * Floating WhatsApp button (tablet/desktop, bottom right).
  * Appears after the hero; fades + scales out before the footer (and its back-to-top button) comes into view.
  */
-export function QuickActions() {
+export function QuickActions({ href, label }: { href: string; label: string }) {
   const desktop = useMediaQuery("(min-width: 768px)");
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
   const inZone = useFloatingZone();
-  const waHref = whatsappUrl(qa.whatsappMessage);
 
   const showFloating = desktop && inZone;
   const duration = reduce ? 0 : 0.35;
@@ -58,10 +53,10 @@ export function QuickActions() {
         {showFloating && (
           <motion.a
             key="wa-float"
-            href={waHref}
+            href={href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={qa.whatsappLabel}
+            aria-label={label}
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.6 }}
@@ -74,7 +69,7 @@ export function QuickActions() {
               aria-hidden
               className="pointer-events-none absolute top-1/2 right-full mr-3 -translate-y-1/2 translate-x-2 rounded-full bg-white px-3.5 py-2 text-sm font-medium whitespace-nowrap text-midnight opacity-0 shadow-[0_8px_24px_-10px_rgb(10_27_61/0.4)] transition-all duration-300 ease-out group-hover/wa:translate-x-0 group-hover/wa:opacity-100 group-focus-visible/wa:translate-x-0 group-focus-visible/wa:opacity-100"
             >
-              {qa.whatsappLabel}
+              {label}
             </span>
           </motion.a>
         )}

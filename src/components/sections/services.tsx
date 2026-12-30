@@ -9,18 +9,20 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@
 import { FadeUp, Stagger, StaggerItem, TextReveal } from "@/components/motion";
 import { SiteImage } from "@/components/shared/site-image";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
-import { site } from "@/content/site";
+import { useSite } from "@/components/providers/site-content";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { selectServiceForBooking } from "@/lib/booking-service";
+import type { SiteContent } from "@/lib/sanity/content";
 import { whatsappUrl } from "@/lib/whatsapp";
 
-const { services } = site;
-type Service = (typeof services.items)[number];
+type Services = NonNullable<SiteContent["services"]>;
+type Service = Services["items"][number];
 
 export function Services() {
+  const { services, contact } = useSite();
   const [open, setOpen] = useState(false);
   // Kept after closing so the popup content doesn't vanish during its close animation
-  const [current, setCurrent] = useState<Service>(services.items[0]);
+  const [current, setCurrent] = useState<Service | null>(null);
   const bookAfterClose = useRef(false);
   const openedFrom = useRef<HTMLElement | null>(null);
   const lenis = useLenis();
@@ -33,7 +35,7 @@ export function Services() {
   }
 
   function book() {
-    selectServiceForBooking(current.id); // the booking form reads this (?service=<id>)
+    if (current) selectServiceForBooking(current.id); // the booking form reads this (?service=<id>)
     bookAfterClose.current = true;
     setOpen(false);
   }
@@ -49,6 +51,8 @@ export function Services() {
     // Return keyboard focus to the card that opened the popup
     openedFrom.current?.focus({ preventScroll: true });
   }
+
+  if (!services) return null;
 
   return (
     <section id="services" aria-labelledby="services-heading" className="px-2 pb-2 md:px-3 md:pb-3">
@@ -82,7 +86,7 @@ export function Services() {
             <FadeUp delay={0.2} y={16} className="lg:pb-1.5">
               <p className="max-w-[30rem] text-base leading-relaxed text-white/70 md:text-[17px]">{services.text}</p>
               <a
-                href={whatsappUrl(services.whatsappCta.message)}
+                href={whatsappUrl(contact.whatsappNumber, services.whatsappCta.message)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="focus-ring mt-5 inline-flex items-center gap-2 rounded-full text-[15px] font-medium text-lime underline-offset-4 hover:underline"
@@ -113,7 +117,7 @@ export function Services() {
             onCloseAutoFocus={handleCloseAutoFocus}
             className="max-h-[calc(100svh-2rem)] max-w-[560px] gap-0 overflow-y-auto rounded-[28px] bg-white p-0 ring-0 sm:max-w-[560px]"
           >
-            <ServiceDetails service={current} kind="dialog" onBook={book} />
+            {current && <ServiceDetails service={current} services={services} whatsappNumber={contact.whatsappNumber} kind="dialog" onBook={book} />}
           </DialogContent>
         </Dialog>
       ) : (
@@ -125,7 +129,7 @@ export function Services() {
             onCloseAutoFocus={handleCloseAutoFocus}
             className="max-h-[92svh] gap-0 overflow-y-auto rounded-t-[28px] border-none bg-white p-0"
           >
-            <ServiceDetails service={current} kind="sheet" onBook={book} />
+            {current && <ServiceDetails service={current} services={services} whatsappNumber={contact.whatsappNumber} kind="sheet" onBook={book} />}
           </SheetContent>
         </Sheet>
       )}
@@ -163,8 +167,7 @@ function ServiceCard({ service, onOpen }: { service: Service; onOpen: (trigger: 
       </span>
 
       <SiteImage
-        src={service.image}
-        alt={service.imageAlt}
+        image={service.image}
         transparent
         sizes="(min-width: 768px) 190px, 88px"
         className="pointer-events-none absolute top-1/2 right-3 size-[88px] -translate-y-1/2 transition-[scale,rotate] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:top-auto md:-right-[19px] md:-bottom-[19px] md:size-[190px] md:translate-y-0 md:group-hover:scale-108 md:group-hover:rotate-6"
@@ -174,7 +177,19 @@ function ServiceCard({ service, onOpen }: { service: Service; onOpen: (trigger: 
   );
 }
 
-function ServiceDetails({ service, kind, onBook }: { service: Service; kind: "dialog" | "sheet"; onBook: () => void }) {
+function ServiceDetails({
+  service,
+  services,
+  whatsappNumber,
+  kind,
+  onBook,
+}: {
+  service: Service;
+  services: Services;
+  whatsappNumber: string;
+  kind: "dialog" | "sheet";
+  onBook: () => void;
+}) {
   const { dialog } = services;
   const Title = kind === "dialog" ? DialogTitle : SheetTitle;
   const Description = kind === "dialog" ? DialogDescription : SheetDescription;
@@ -185,8 +200,7 @@ function ServiceDetails({ service, kind, onBook }: { service: Service; kind: "di
       <div className="relative grid h-36 shrink-0 place-items-center md:h-52" style={{ backgroundColor: service.tint }}>
         {kind === "sheet" && <span aria-hidden className="absolute top-2.5 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-midnight/20" />}
         <SiteImage
-          src={service.image}
-          alt={service.imageAlt}
+          image={service.image}
           transparent
           sizes="176px"
           className="size-28 md:size-44"
@@ -237,7 +251,7 @@ function ServiceDetails({ service, kind, onBook }: { service: Service; kind: "di
             {dialog.bookLabel}
           </Button>
           <a
-            href={whatsappUrl(dialog.askMessage.replace("{service}", service.title.toLowerCase()))}
+            href={whatsappUrl(whatsappNumber, dialog.askMessage.replace("{service}", service.title.toLowerCase()))}
             target="_blank"
             rel="noopener noreferrer"
             className="focus-ring inline-flex h-12 shrink-0 items-center sm:flex-1 justify-center gap-2 rounded-full border border-midnight/15 text-[15px] font-medium text-midnight transition-colors hover:bg-page"

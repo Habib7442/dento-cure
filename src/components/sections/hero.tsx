@@ -1,16 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteImage } from "@/components/shared/site-image";
 import { EASE, FadeUp, TextReveal } from "@/components/motion";
-import { site } from "@/content/site";
+import { useSite } from "@/components/providers/site-content";
 import { initials } from "@/lib/initials";
-
-const { hero, contact, nav, testimonials } = site;
-const avatars = testimonials.items.slice(0, hero.trust.avatarCount);
 
 /*
  * Layout
@@ -21,6 +17,11 @@ const avatars = testimonials.items.slice(0, hero.trust.avatarCount);
  */
 export function Hero() {
   const reduce = useReducedMotion();
+  const site = useSite();
+  const { hero, contact } = site;
+  if (!hero) return null;
+  const { nav } = site.ui;
+  const avatars = hero.trust.avatars;
 
   return (
     <section id="home" className="p-2 md:p-3">
@@ -31,7 +32,7 @@ export function Hero() {
             <FadeUp immediate delay={0.1} y={16}>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md sm:text-[13px]">
                 <span aria-hidden className="size-1.5 rounded-full bg-lime shadow-[0_0_0_3px_rgb(212_242_90/0.25)]" />
-                {hero.badge} {site.city}
+                {hero.badge}
               </span>
             </FadeUp>
 
@@ -86,7 +87,7 @@ export function Hero() {
                     person.photo ? (
                       <SiteImage
                         key={person.name}
-                        src={person.photo}
+                        image={person.photo}
                         alt={person.name}
                         sizes="32px"
                         className="size-8 rounded-full border-2 border-midnight"
@@ -128,14 +129,12 @@ export function Hero() {
             animate={{ scale: 1 }}
             transition={reduce ? { duration: 0 } : { duration: 1.6, ease: EASE }}
           >
-            <Image
-              src={hero.image.src}
-              alt={hero.image.alt}
-              fill
-              preload
-              loading="eager"
+            <SiteImage
+              image={hero.image}
+              priority
               sizes="100vw"
-              className="object-cover object-[72%_center] lg:object-[70%_center]"
+              className="absolute inset-0 bg-transparent"
+              imageClassName="object-[72%_center] lg:object-[70%_center]"
             />
           </motion.div>
           {/* Soft fade at the top edge of the photo block (phones & tablets) */}

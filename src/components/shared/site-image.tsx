@@ -2,36 +2,52 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { sanityLoader, type CmsImage } from "@/lib/cms-image";
 import { useStaticMode } from "@/lib/static-mode";
 import { cn } from "@/lib/utils";
 
 type SiteImageProps = {
-  src: string;
-  alt: string;
+  /** Image from Sanity (with its alt text). If missing, the `fallback` is shown. */
+  image: CmsImage | null | undefined;
+  /** Overrides the alt text from Sanity (e.g. "" for decorative avatars). */
+  alt?: string;
   /** Size/shape of the image box, e.g. "aspect-[4/3] w-full rounded-lg". */
   className?: string;
-  /** Extra classes for the <img> itself, e.g. "object-top". */
+  /** Extra classes for the <img> itself, e.g. "object-top". A hotspot set in the Studio takes priority. */
   imageClassName?: string;
   /** Tell the browser how wide the image shows, e.g. "(min-width: 1024px) 50vw, 100vw". */
   sizes?: string;
+  /** Ignore the Studio hotspot and position with `imageClassName` instead (for a frame tuned to one photo). */
+  ignoreHotspot?: boolean;
   /** Use for the main above-the-fold image. */
   priority?: boolean;
-  /** What to show if the file is missing (e.g. initials). Defaults to the file name. */
+  /** What to show if there is no image (e.g. initials). */
   fallback?: React.ReactNode;
-  /** For transparent images (e.g. 3D icons): no soft blue box behind them unless the file is missing. */
+  /** For transparent images (e.g. 3D icons): no soft blue box and no blur placeholder behind them. */
   transparent?: boolean;
 };
 
 /**
- * Image that fills its box (next/image).
- * If the file is not in /public/images yet, a soft blue placeholder
- * (with the file name, or `fallback`) is shown instead, so nothing looks broken.
+ * Image that fills its box (next/image), served by the Sanity image CDN:
+ * right-sized for each screen, in the best format (AVIF/WebP), cropped as set in the Studio,
+ * with a blurred preview while it loads.
  */
-export function SiteImage({ src, alt, className, imageClassName, sizes = "100vw", priority, fallback, transparent }: SiteImageProps) {
-  const [missing, setMissing] = useState(false);
+export function SiteImage({
+  image,
+  alt,
+  className,
+  imageClassName,
+  sizes = "100vw",
+  ignoreHotspot,
+  priority,
+  fallback,
+  transparent,
+}: SiteImageProps) {
+  const [failed, setFailed] = useState(false);
   // Screenshot mode (?static=1): load every image right away instead of lazily
   const staticMode = useStaticMode();
-  const fileName = src.split("/").pop();
+  const missing = !image || failed;
+  const blur = !transparent && image?.lqip;
 
   return (
     <div
@@ -43,23 +59,22 @@ export function SiteImage({ src, alt, className, imageClassName, sizes = "100vw"
       )}
     >
       {missing ? (
-        <div className="absolute inset-0 flex items-center justify-center">
-          {fallback ?? (
-            <span className="rounded-full bg-white/60 px-3 py-1 font-mono text-[11px] text-midnight/70">
-              {fileName}
-            </span>
-          )}
-        </div>
+        fallback ? <div className="absolute inset-0 flex items-center justify-center">{fallback}</div> : null
       ) : (
         <Image
-          src={src}
-          alt={alt}
+          loader={sanityLoader}
+          src={image.src}
+          alt={alt ?? image.alt}
           fill
           sizes={sizes}
           preload={priority}
+          fetchPriority={priority ? "high" : undefined}
           loading={priority || staticMode ? "eager" : undefined}
+          placeholder={blur ? "blur" : "empty"}
+          blurDataURL={blur || undefined}
           className={cn("object-cover", imageClassName)}
-          onError={() => setMissing(true)}
+          style={image.objectPosition && !ignoreHotspot ? { objectPosition: image.objectPosition } : undefined}
+          onError={() => setFailed(true)}
         />
       )}
     </div>

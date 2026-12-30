@@ -8,10 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ToothIcon } from "@/components/shared/tooth-icon";
 import { EASE } from "@/components/motion";
-import { site } from "@/content/site";
+import { useSite } from "@/components/providers/site-content";
 import { cn } from "@/lib/utils";
 
-const { nav, contact, shortName } = site;
 
 /** Scroll distance (px) after which the navbar turns into the floating white pill. */
 const COMPACT_AFTER = 80;
@@ -21,6 +20,7 @@ const HIDE_AFTER = 400;
 const FAST_SCROLL = 10;
 
 export function Navbar() {
+  const { nav } = useSite().ui;
   const [compact, setCompact] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState<string>(nav.links[0].href);
@@ -35,7 +35,7 @@ export function Navbar() {
       if (section && section.getBoundingClientRect().top <= line) current = link.href;
     }
     setActive(current);
-  }, []);
+  }, [nav.links]);
 
   // Sync once on load (e.g. after a refresh halfway down the page)
   useEffect(() => {
@@ -138,6 +138,8 @@ export function Navbar() {
 }
 
 function Logo({ light }: { light: boolean }) {
+  const { ui, shortName } = useSite();
+  const { nav } = ui;
   return (
     <a
       href="#home"
@@ -160,6 +162,8 @@ function Logo({ light }: { light: boolean }) {
 }
 
 function MobileMenu({ compact }: { compact: boolean }) {
+  const { ui, contact, shortName } = useSite();
+  const { nav } = ui;
   const [open, setOpen] = useState(false);
   const lenis = useLenis();
   const reduce = useReducedMotion();
@@ -199,7 +203,6 @@ function MobileMenu({ compact }: { compact: boolean }) {
           if (!href) return;
           pendingHref.current = null;
           lenis?.scrollTo(href);
-          history.pushState(null, "", href);
         }}
       >
         <div className="flex h-full flex-col overflow-y-auto px-6 pt-5 pb-8">

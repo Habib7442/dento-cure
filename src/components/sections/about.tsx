@@ -5,13 +5,13 @@ import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteImage } from "@/components/shared/site-image";
 import { EASE, FadeUp, Stagger, StaggerItem, TextReveal, VIEWPORT } from "@/components/motion";
-import { site } from "@/content/site";
+import { useSite } from "@/components/providers/site-content";
+import type { CmsImage } from "@/lib/cms-image";
 import { initials } from "@/lib/initials";
 
-const { about, doctor } = site;
-const [mainImage, sideImage] = about.images;
-
 export function About() {
+  const { about, doctor } = useSite();
+  if (!about) return null;
   return (
     <section id="about" aria-labelledby="about-heading" className="pt-[72px] pb-20 md:pt-[90px] md:pb-[120px]">
       {/* Desktop: 12-column grid, images in columns 1–6, text in columns 7–11, 64px gap */}
@@ -49,10 +49,11 @@ export function About() {
             ))}
           </Stagger>
 
+          {doctor && (
           <FadeUp delay={0.45} y={16}>
             <div className="mt-8 flex items-center gap-3 border-t border-softblue/70 pt-7">
               <SiteImage
-                src={doctor.photo}
+                image={doctor.avatar}
                 alt={doctor.name}
                 sizes="44px"
                 className="size-11 shrink-0 rounded-full"
@@ -67,6 +68,7 @@ export function About() {
               </div>
             </div>
           </FadeUp>
+          )}
 
           <FadeUp delay={0.55} y={16}>
             <Button
@@ -86,14 +88,14 @@ export function About() {
 
         {/* ---------- Images ---------- */}
         <div className="px-3 sm:px-0 lg:col-span-6 lg:col-start-1 lg:row-start-1">
-          <AboutImages />
+          <AboutImages mainImage={about.images[0]} sideImage={about.images[1]} />
         </div>
       </div>
     </section>
   );
 }
 
-function AboutImages() {
+function AboutImages({ mainImage, sideImage }: { mainImage: CmsImage | null; sideImage: CmsImage | null }) {
   const reduce = useReducedMotion();
 
   return (
@@ -119,8 +121,7 @@ function AboutImages() {
             transition={reduce ? { duration: 0 } : { duration: 1.4, ease: EASE }}
           >
             <SiteImage
-              src={mainImage.src}
-              alt={mainImage.alt}
+              image={mainImage}
               sizes="(min-width: 1024px) 540px, (min-width: 640px) 470px, 80vw"
               className="absolute inset-0"
             />
@@ -132,8 +133,7 @@ function AboutImages() {
       <FadeUp delay={0.45} className="absolute right-0 bottom-0 w-[45%] lg:w-[38%]">
         <div className="rounded-[28px] bg-page p-2">
           <SiteImage
-            src={sideImage.src}
-            alt={sideImage.alt}
+            image={sideImage}
             sizes="(min-width: 1024px) 260px, 45vw"
             className="aspect-square rounded-[20px]"
           />

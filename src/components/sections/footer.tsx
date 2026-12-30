@@ -6,11 +6,9 @@ import { TextReveal } from "@/components/motion";
 import { SocialIcon } from "@/components/shared/social-icons";
 import { ToothIcon } from "@/components/shared/tooth-icon";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
-import { site } from "@/content/site";
+import type { SiteContent } from "@/lib/sanity/content";
 import { hoursLines } from "@/lib/hours";
 import { BackToTop, LinkArrow, TreatmentLinks, Wordmark, linkClass } from "./footer-parts";
-
-const { footer, contact, social } = site;
 
 // The copyright year. Cached (refreshed daily), because the page is prerendered.
 async function getCurrentYear() {
@@ -22,8 +20,9 @@ async function getCurrentYear() {
 const headingClass = "text-[13px] font-semibold tracking-[0.14em] text-softblue uppercase";
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-export async function Footer() {
+export async function Footer({ site }: { site: SiteContent }) {
   const year = await getCurrentYear();
+  const { footer, contact, social } = site;
   const { address } = contact;
 
   return (
@@ -80,7 +79,7 @@ export async function Footer() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.15fr_0.8fr_0.95fr_1.5fr] lg:gap-x-10">
             {/* Brand */}
             <div className="col-span-2 lg:col-span-1">
-              <a href="#home" aria-label={site.nav.aria.home} className="focus-ring inline-flex items-center gap-2.5 rounded-full">
+              <a href="#home" aria-label={site.ui.nav.aria.home} className="focus-ring inline-flex items-center gap-2.5 rounded-full">
                 <span className="grid size-9 place-items-center rounded-full bg-lime text-midnight">
                   <ToothIcon className="size-5" />
                 </span>
@@ -91,7 +90,7 @@ export async function Footer() {
                 {social
                   .filter((s) => s.href)
                   .map((s) => (
-                    <li key={s.label}>
+                    <li key={s.href}>
                       <a
                         href={s.href}
                         {...external}
@@ -128,7 +127,7 @@ export async function Footer() {
                 {footer.treatmentsTitle}
               </h3>
               <div className="mt-5">
-                <TreatmentLinks />
+                <TreatmentLinks items={(site.services?.items ?? []).map((s) => ({ id: s.id, title: s.title }))} />
               </div>
             </nav>
 
@@ -164,7 +163,7 @@ export async function Footer() {
                 <p className="flex gap-3">
                   <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-lime" />
                   <span>
-                    {hoursLines().map((h) => (
+                    {hoursLines(site.openingHours).map((h) => (
                       <span key={h.days} className="block">
                         {h.days}: {h.time}
                       </span>
@@ -209,17 +208,22 @@ export async function Footer() {
                 ))}
               </nav>
               <div className="flex items-center gap-4">
-                <a href={footer.credit.url} {...external} className="focus-ring rounded-sm transition-colors hover:text-lime">
-                  {footer.credit.text}
-                </a>
-                <BackToTop />
+                {footer.credit.text &&
+                  (footer.credit.url ? (
+                    <a href={footer.credit.url} {...external} className="focus-ring rounded-sm transition-colors hover:text-lime">
+                      {footer.credit.text}
+                    </a>
+                  ) : (
+                    <span>{footer.credit.text}</span>
+                  ))}
+                <BackToTop label={footer.backToTopLabel} />
               </div>
             </div>
-            <p className="mt-5 text-center text-xs leading-relaxed text-white/40 md:text-left">{footer.medicalNote}</p>
+            <p className="mt-5 text-center text-xs leading-relaxed text-white/60 md:text-left">{footer.medicalNote}</p>
           </div>
         </div>
 
-        <Wordmark />
+        <Wordmark text={footer.wordmark} />
       </div>
     </footer>
   );

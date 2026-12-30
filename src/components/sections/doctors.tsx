@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
-  BadgeCheck,
   HeartHandshake,
   Languages,
   MessageCircle,
@@ -14,13 +13,11 @@ import { Button } from "@/components/ui/button";
 import { EASE, FadeUp, Stagger, StaggerItem, TextReveal, VIEWPORT } from "@/components/motion";
 import { SiteImage } from "@/components/shared/site-image";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
-import { site } from "@/content/site";
+import { useSite } from "@/components/providers/site-content";
 import { initials } from "@/lib/initials";
 import { whatsappUrl } from "@/lib/whatsapp";
 
-const { doctor, doctorSection } = site;
-
-// Icon names used in site.ts → lucide icons
+// Icon names chosen in the Studio → lucide icons
 const ICONS: Record<string, LucideIcon> = {
   "heart-handshake": HeartHandshake,
   "message-circle": MessageCircle,
@@ -28,11 +25,18 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 export function Doctors() {
+  const { doctor, doctorSection, contact } = useSite();
   const reduce = useReducedMotion();
+  if (!doctor || !doctorSection) return null;
 
   return (
-    // Top spacing comes from the section above (its 64px / 120px bottom padding)
-    <section id="doctors" aria-labelledby="doctors-heading" className="px-4 pb-16 sm:px-6 md:pb-[120px]">
+    // Top space: normally from the Results section above. When Results is hidden (no consented cases),
+    // the dark Services card is right above, so add the same space here.
+    <section
+      id="doctors"
+      aria-labelledby="doctors-heading"
+      className="px-4 pb-16 sm:px-6 md:pb-[120px] [#services+&]:pt-14 md:[#services+&]:pt-[108px]"
+    >
       {/* ---------- Header ---------- */}
       <div className="mx-auto max-w-2xl text-center">
         <FadeUp y={16}>
@@ -65,14 +69,16 @@ export function Doctors() {
           whileInView={{ clipPath: "inset(0% 0% 0% 0% round 24px)" }}
           viewport={VIEWPORT}
           transition={reduce ? { duration: 0 } : { duration: 1.1, delay: 0.15, ease: EASE }}
-          className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-softblue md:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[480px]"
+          // bg = the portrait's soft blue backdrop, so there's no visible edge while it loads
+          className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#A8C7F8] md:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[480px]"
         >
           <SiteImage
-            src={doctor.photo}
-            alt={doctor.photoAlt}
+            image={doctor.photo}
             sizes="(min-width: 1120px) 450px, (min-width: 1024px) 42vw, 100vw"
-            className="absolute inset-0"
-            imageClassName="object-top md:object-[center_18%] lg:object-top"
+            className="absolute inset-0 bg-[#A8C7F8]"
+            // Face well above the experience strip; tablets show a wide 16:10 crop, so a bit higher there
+            ignoreHotspot
+            imageClassName="object-[center_25%] md:object-[center_15%] lg:object-[center_25%]"
             fallback={
               <div className="flex flex-col items-center pb-16 text-center">
                 <span className="font-accent text-[96px] leading-none text-midnight italic md:text-[120px]">
@@ -109,20 +115,19 @@ export function Doctors() {
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
               <ul className="flex flex-wrap gap-2">
                 {doctor.qualifications.map((q) => (
-                  <li key={q} className="rounded-full bg-softblue/50 px-3 py-1 text-[13px] font-medium text-blue">
+                  <li key={q} className="rounded-full bg-softblue/30 px-3 py-1 text-[13px] font-medium text-blue">
                     {q}
                   </li>
                 ))}
               </ul>
-              <p className="flex items-center gap-3 text-sm text-body">
-                <span aria-hidden className="size-1 rounded-full bg-body/50" />
-                {doctor.college}
-              </p>
+              {/* College: hidden while the field is empty in the Studio */}
+              {doctor.college && (
+                <p className="flex items-center gap-3 text-sm text-body">
+                  <span aria-hidden className="size-1 rounded-full bg-body/50" />
+                  {doctor.college}
+                </p>
+              )}
             </div>
-            <p className="mt-3 flex items-center gap-1.5 text-[13px] text-body">
-              <BadgeCheck aria-hidden className="size-4 text-blue" />
-              {doctor.registrationNumber}
-            </p>
           </StaggerItem>
 
           <StaggerItem>
@@ -176,7 +181,7 @@ export function Doctors() {
                 variant="outline"
                 className="focus-ring h-[52px] gap-2.5 border-midnight bg-transparent px-6 text-base font-semibold text-midnight hover:bg-midnight hover:text-white"
               >
-                <a href={whatsappUrl(doctorSection.whatsappCta.message)} target="_blank" rel="noopener noreferrer">
+                <a href={whatsappUrl(contact.whatsappNumber, doctorSection.whatsappCta.message)} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="size-[18px]" />
                   {doctorSection.whatsappCta.label}
                 </a>

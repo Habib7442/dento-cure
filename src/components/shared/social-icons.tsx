@@ -1,16 +1,13 @@
-/** Simple brand icons for the social links (Lucide has no brand icons). Inherit color and size via className. */
+/** Brand icons for the social links (Lucide has no brand icons). Size via className; the SVGs inherit color. */
+import Image from "next/image";
 import { MapPin } from "lucide-react";
+import instagramIcon from "../../../public/social-icons/instagram.png";
 
 export function SocialIcon({ icon, className }: { icon: string; className?: string }) {
   switch (icon) {
     case "instagram":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true" className={className}>
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-        </svg>
-      );
+      // The official coloured Instagram logo (public/social-icons/instagram.png)
+      return <Image src={instagramIcon} alt="" aria-hidden className={className} sizes="24px" />;
     case "facebook":
       return (
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>

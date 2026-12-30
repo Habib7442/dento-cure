@@ -1,12 +1,10 @@
 import { Award, CalendarHeart, ShieldCheck, Smile, Star, Stethoscope, Users } from "lucide-react";
 import { CountUp, FadeUp } from "@/components/motion";
 import { ToothIcon } from "@/components/shared/tooth-icon";
-import { site } from "@/content/site";
+import type { SiteContent } from "@/lib/sanity/content";
 import { cn } from "@/lib/utils";
 
-const { stats, statsHeading, marquee } = site;
-
-/** Icon names usable in site.ts -> stats[].icon */
+/** Icon names offered in the Studio (Stats → Icon) */
 const icons = {
   calendar: CalendarHeart,
   smile: Smile,
@@ -18,7 +16,9 @@ const icons = {
   users: Users,
 };
 
-export function TrustBar() {
+export function TrustBar({ site }: { site: SiteContent }) {
+  const { stats, statsHeading, marquee } = site;
+  if (!stats) return null;
   return (
     <section id="stats" aria-labelledby="stats-heading" className="pt-14 pb-6 md:pb-8">
       <h2 id="stats-heading" className="sr-only">
@@ -46,9 +46,9 @@ export function TrustBar() {
                     <Icon className="size-5" />
                   </span>
                   <p className="mt-4 flex items-center font-heading text-[36px] leading-none font-semibold tracking-[-0.03em] text-midnight md:text-5xl">
-                    <CountUp value={stat.value} decimals={"decimals" in stat ? stat.decimals : undefined} />
+                    <CountUp value={stat.value} decimals={stat.decimals} />
                     {stat.suffix}
-                    {"star" in stat && stat.star && (
+                    {stat.star && (
                       <Star aria-hidden className="ml-1.5 size-6 fill-lime text-[#a9c93b] md:size-7" strokeWidth={1.5} />
                     )}
                   </p>

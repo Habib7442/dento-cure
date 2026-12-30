@@ -3,7 +3,6 @@
 import { motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { ArrowRight, ArrowUp } from "lucide-react";
-import { site } from "@/content/site";
 import { selectServiceForBooking } from "@/lib/booking-service";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
@@ -21,11 +20,11 @@ export function LinkArrow() {
 }
 
 /** Treatment links: scroll to the booking form with that treatment pre-selected (?service=id) */
-export function TreatmentLinks() {
+export function TreatmentLinks({ items }: { items: { id: string; title: string }[] }) {
   const lenis = useLenis();
   return (
     <ul className="grid gap-3">
-      {site.services.items.map((service) => (
+      {items.map((service) => (
         <li key={service.id}>
           <a
             href={`?service=${service.id}#booking`}
@@ -45,13 +44,13 @@ export function TreatmentLinks() {
   );
 }
 
-export function BackToTop() {
+export function BackToTop({ label }: { label: string }) {
   const lenis = useLenis();
   return (
     <button
       type="button"
       onClick={() => (lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" }))}
-      aria-label={site.footer.backToTopLabel}
+      aria-label={label}
       className="focus-ring grid size-11 shrink-0 place-items-center rounded-full bg-lime text-midnight transition-transform duration-300 hover:-translate-y-0.5"
     >
       <ArrowUp aria-hidden className="size-5" />
@@ -60,7 +59,7 @@ export function BackToTop() {
 }
 
 /** Huge faint "Dent-O-Care" at the bottom of the card, cut off by the card edge */
-export function Wordmark() {
+export function Wordmark({ text }: { text: string }) {
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-[24%] justify-center">
@@ -71,7 +70,7 @@ export function Wordmark() {
         transition={reduce ? { duration: 0 } : { duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         className="font-heading text-[18.8cqw] leading-none font-semibold tracking-[-0.045em] whitespace-nowrap text-white/[0.06] select-none"
       >
-        {site.footer.wordmark}
+        {text}
       </motion.p>
     </div>
   );

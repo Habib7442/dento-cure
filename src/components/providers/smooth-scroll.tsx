@@ -11,6 +11,7 @@ import "@/lib/static-mode";
  * - `lerp` controls the feel: lower = softer/slower, higher = snappier.
  * - Anchor links like <a href="#services"> scroll smoothly and stop
  *   below the sticky navbar (offset = --nav-height in globals.css).
+ *   The address bar stays clean (no "#services" added).
  * - Turns itself off for users with "reduce motion" enabled.
  */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
@@ -47,7 +48,13 @@ function AnchorLinks() {
       event.preventDefault();
       // Lenis subtracts the html scroll-padding-top (navbar height) automatically.
       lenis?.scrollTo(target ?? 0);
-      history.pushState(null, "", hash || window.location.pathname);
+    }
+
+    // Opened with an old link like /#faq: go to that section, then drop the "#faq" from the address bar
+    if (window.location.hash) {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      if (target) lenis.scrollTo(target, { immediate: true });
+      removeHash();
     }
 
     document.addEventListener("click", onClick);
@@ -55,4 +62,10 @@ function AnchorLinks() {
   }, [lenis]);
 
   return null;
+}
+
+/** Removes the #fragment from the address bar (keeps the path and ?query), without scrolling. */
+export function removeHash() {
+  if (!window.location.hash) return;
+  history.replaceState(history.state, "", window.location.pathname + window.location.search);
 }

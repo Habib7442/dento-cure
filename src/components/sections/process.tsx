@@ -19,14 +19,12 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeUp, Stagger, StaggerItem, TextReveal } from "@/components/motion";
-import { site } from "@/content/site";
+import { useSite } from "@/components/providers/site-content";
+import type { SiteContent } from "@/lib/sanity/content";
 import { useStaticMode } from "@/lib/static-mode";
 import { cn } from "@/lib/utils";
 
-const { process } = site;
-const STEPS = process.steps.length;
-
-// Icon names used in site.ts → lucide icons
+// Icon names chosen in the Studio → lucide icons
 const ICONS: Record<string, LucideIcon> = {
   "calendar-check": CalendarCheck,
   "scan-face": ScanFace,
@@ -35,6 +33,13 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 export function Process() {
+  const { process } = useSite();
+  if (!process || !process.steps.length) return null;
+  return <ProcessSection process={process} />;
+}
+
+function ProcessSection({ process }: { process: NonNullable<SiteContent["process"]> }) {
+  const STEPS = process.steps.length;
   const staticMode = useStaticMode();
   // Hydration-safe (false on the server, updates right after load)
   // Screenshot mode (?static=1) shows the finished state too: full line, all circles reached
@@ -106,6 +111,7 @@ export function Process() {
                   {i < STEPS - 1 && (
                     <Segment
                       index={i}
+                      total={STEPS}
                       progress={scrollYProgress}
                       reduce={reduce}
                     />
@@ -183,15 +189,17 @@ export function Process() {
  */
 function Segment({
   index,
+  total,
   progress,
   reduce,
 }: {
   index: number;
+  total: number;
   progress: MotionValue<number>;
   reduce: boolean;
 }) {
-  const start = index / (STEPS - 1);
-  const end = (index + 1) / (STEPS - 1);
+  const start = index / (total - 1);
+  const end = (index + 1) / (total - 1);
   const fill = useTransform(progress, [start, end], [0, 1], { clamp: true });
 
   return (

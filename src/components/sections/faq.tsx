@@ -7,14 +7,15 @@ import { Button } from "@/components/ui/button";
 import { FadeUp, Stagger, StaggerItem, TextReveal } from "@/components/motion";
 import { SiteImage } from "@/components/shared/site-image";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
-import { site } from "@/content/site";
+import { useSite } from "@/components/providers/site-content";
 import { initials } from "@/lib/initials";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
-const { faq, doctor, contact } = site;
-
 export function FAQ() {
+  const { faq } = useSite();
+  if (!faq) return null;
+
   return (
     <section id="faq" aria-labelledby="faq-heading" className="pt-14 pb-16 md:pt-[108px] md:pb-[120px]">
       {/* Desktop (lg+): sticky intro + contact card on the left (~38%), questions on the right (~62%), 64px gap */}
@@ -88,16 +89,19 @@ export function FAQ() {
 }
 
 function ContactCard() {
+  const { faq, doctor, contact, name } = useSite();
+  if (!faq) return null;
+
   return (
     <div className="rounded-[24px] bg-midnight p-6 text-white">
       <div className="flex items-center gap-3">
         <SiteImage
-          src={doctor.photo}
-          alt={doctor.name}
+          image={doctor?.avatar}
+          alt={doctor?.name ?? ""}
           sizes="44px"
           className="size-11 shrink-0 rounded-full"
           imageClassName="object-top"
-          fallback={<span className="text-xs font-semibold text-midnight">{initials(doctor.name)}</span>}
+          fallback={<span className="text-xs font-semibold text-midnight">{initials(doctor?.name ?? name)}</span>}
         />
         <div>
           <p className="font-heading text-lg leading-tight font-medium">{faq.contact.title}</p>
@@ -111,7 +115,7 @@ function ContactCard() {
           variant="lime"
           className="focus-ring h-[52px] gap-2.5 px-5 text-base font-semibold hover:bg-lime md:h-12 md:flex-1"
         >
-          <a href={whatsappUrl(faq.contact.whatsappMessage)} target="_blank" rel="noopener noreferrer">
+          <a href={whatsappUrl(contact.whatsappNumber, faq.contact.whatsappMessage)} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon className="size-[18px]" />
             {faq.contact.whatsappLabel}
           </a>
@@ -124,7 +128,7 @@ function ContactCard() {
             "hover:bg-white hover:text-midnight md:h-12 md:flex-1",
           )}
         >
-          <a href={contact.phoneLink} aria-label={`${faq.contact.callLabel} ${site.name}`}>
+          <a href={contact.phoneLink} aria-label={`${faq.contact.callLabel} ${name}`}>
             <Phone aria-hidden className="size-[18px]" />
             {faq.contact.callLabel}
           </a>

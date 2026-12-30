@@ -16,18 +16,21 @@ import { ArrowRight, CalendarDays, Clock, MoveHorizontal, Sparkles } from "lucid
 import { Button } from "@/components/ui/button";
 import { EASE, FadeUp, TextReveal, VIEWPORT } from "@/components/motion";
 import { SiteImage } from "@/components/shared/site-image";
-import { site } from "@/content/site";
+import { useSite } from "@/components/providers/site-content";
+import type { SiteContent } from "@/lib/sanity/content";
 import { cn } from "@/lib/utils";
 
-const { results } = site;
-type Case = (typeof results.cases)[number];
+type Results = NonNullable<SiteContent["results"]>;
+type Case = Results["cases"][number];
 
 const STEP = 5; // % per arrow-key press
 
 export function BeforeAfter() {
-  const [activeId, setActiveId] = useState<string>(results.cases[0].id);
-  const active: Case = results.cases.find((c) => c.id === activeId) ?? results.cases[0];
+  const { results } = useSite();
+  const [activeId, setActiveId] = useState<string | null>(null);
   const reduce = useReducedMotion();
+  if (!results) return null;
+  const active: Case = results.cases.find((c) => c.id === activeId) ?? results.cases[0];
 
   return (
     <section id="results" aria-labelledby="results-heading" className="pt-14 pb-16 md:pt-[108px] md:pb-[120px]">
@@ -70,11 +73,11 @@ export function BeforeAfter() {
                     key={c.id}
                     type="button"
                     role="tab"
-                    aria-selected={c.id === activeId}
+                    aria-selected={c.id === active.id}
                     onClick={() => setActiveId(c.id)}
                     className={cn(
                       "focus-ring rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                      c.id === activeId
+                      c.id === active.id
                         ? "border-midnight bg-midnight text-white"
                         : "border-softblue bg-white text-midnight hover:border-blue",
                     )}
@@ -99,7 +102,7 @@ export function BeforeAfter() {
               viewport={VIEWPORT}
               transition={reduce ? { duration: 0 } : { duration: 0.8, ease: EASE }}
             >
-              <CompareSlider cases={results.cases} activeId={activeId} />
+              <CompareSlider cases={results.cases} active={active} labels={results.labels} />
             </motion.div>
           </div>
         </div>
@@ -112,9 +115,10 @@ export function BeforeAfter() {
               className="grid grid-cols-3 gap-2 max-[339px]:flex max-[339px]:flex-wrap md:flex md:flex-nowrap"
               aria-live="polite"
             >
-              <Chip icon={<Sparkles />}>{active.treatment}</Chip>
-              <Chip icon={<Clock />}>{active.duration}</Chip>
-              <Chip icon={<CalendarDays />}>{active.visits}</Chip>
+              {/* Fields left empty in the Studio are skipped */}
+              {active.treatment && <Chip icon={<Sparkles />}>{active.treatment}</Chip>}
+              {active.duration && <Chip icon={<Clock />}>{active.duration}</Chip>}
+              {active.visits && <Chip icon={<CalendarDays />}>{active.visits}</Chip>}
             </ul>
           </FadeUp>
 
@@ -150,8 +154,8 @@ function Chip({ icon, children }: { icon: React.ReactNode; children: React.React
   );
 }
 
-function CompareSlider({ cases, activeId }: { cases: readonly Case[]; activeId: string }) {
-  const { labels } = results;
+function CompareSlider({ cases, active, labels }: { cases: readonly Case[]; active: Case; labels: Results["labels"] }) {
+  const activeId = active.id;
   const reduce = useReducedMotion();
   const frameRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<HTMLDivElement>(null);
@@ -255,8 +259,7 @@ function CompareSlider({ cases, activeId }: { cases: readonly Case[]; activeId: 
         >
           {/* After: underneath */}
           <SiteImage
-            src={c.after.src}
-            alt={c.after.alt}
+            image={c.after}
             sizes="(min-width: 1024px) 600px, (min-width: 640px) 90vw, 100vw"
             className="absolute inset-0"
             imageClassName="object-[center_45%]"
@@ -264,8 +267,7 @@ function CompareSlider({ cases, activeId }: { cases: readonly Case[]; activeId: 
           {/* Before: on top, clipped at the divider */}
           <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
             <SiteImage
-              src={c.before.src}
-              alt={c.before.alt}
+              image={c.before}
               sizes="(min-width: 1024px) 600px, (min-width: 640px) 90vw, 100vw"
               className="absolute inset-0"
               imageClassName="object-[center_45%]"
@@ -292,7 +294,7 @@ function CompareSlider({ cases, activeId }: { cases: readonly Case[]; activeId: 
         style={{ opacity: afterLabelOpacity }}
         className="pointer-events-none absolute top-4 right-4 rounded-full bg-midnight/50 px-3 py-1 text-xs text-white backdrop-blur-md"
       >
-        {labels.after}
+        {active.afterLabel}
       </motion.span>
 
       {/* Divider line + handle */}
@@ -305,7 +307,7 @@ function CompareSlider({ cases, activeId }: { cases: readonly Case[]; activeId: 
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={valueNow}
-        aria-valuetext={`${labels.before} ${valueNow}%, ${labels.after} ${100 - valueNow}%`}
+        aria-valuetext={`${labels.before} ${valueNow}%, ${active.afterLabel} ${100 - valueNow}%`}
         onKeyDown={onKeyDown}
         style={{ left }}
         className="focus-ring absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-lime text-midnight shadow-[0_8px_24px_-6px_rgb(10_27_61/0.45)] md:size-[52px]"
