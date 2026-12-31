@@ -67,7 +67,7 @@ export const clinicSettings = defineType({
       title: "Phone number",
       type: "string",
       group: "contact",
-      description: "10-digit mobile number. You can write it with spaces, e.g. +91 80786 63695.",
+      description: "10-digit mobile number. You can write it with spaces, e.g. +91 93652 10128.",
       validation: phoneValidation,
     }),
     defineField({

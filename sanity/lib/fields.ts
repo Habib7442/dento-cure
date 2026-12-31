@@ -117,7 +117,7 @@ export function phoneValidation(rule: StringRule) {
   return rule.required().custom((value: string | undefined) => {
     if (!value) return true;
     const digits = value.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
-    return /^\d{10}$/.test(digits) ? true : "Please enter a 10-digit mobile number, e.g. +91 80786 63695";
+    return /^\d{10}$/.test(digits) ? true : "Please enter a 10-digit mobile number, e.g. +91 93652 10128";
   });
 }
 

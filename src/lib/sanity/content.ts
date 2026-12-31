@@ -132,7 +132,7 @@ function shapeClinic(c: NonNullable<ClinicSettingsQueryResult>, seo: SeoSettings
     contact: {
       phone: prettyPhone(c.phone),
       phoneLink: `tel:+91${digits(c.phone)}`,
-      /** "+918078663695" (international format, for Google) */
+      /** "+919365210128" (international format, for Google) */
       phoneE164: `+91${digits(c.phone)}`,
       whatsapp: prettyPhone(c.whatsapp),
       whatsappNumber,

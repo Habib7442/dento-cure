@@ -21,13 +21,13 @@ export const site = {
 
   /* ---------------- Contact ---------------- */
   contact: {
-    phone: "+91 80786 63695",
-    phoneLink: "tel:+918078663695", // same number, digits only
-    whatsapp: "+91 80786 63695",
+    phone: "+91 93652 10128",
+    phoneLink: "tel:+919365210128", // same number, digits only
+    whatsapp: "+91 93652 10128",
     // WhatsApp number in international format, digits only (used for all WhatsApp links with a message)
-    whatsappNumber: "918078663695",
+    whatsappNumber: "919365210128",
     whatsappLink:
-      "https://wa.me/918078663695?text=Hi%20Dent-O-Care%2C%20I%27d%20like%20to%20book%20an%20appointment.",
+      "https://wa.me/919365210128?text=Hi%20Dent-O-Care%2C%20I%27d%20like%20to%20book%20an%20appointment.",
     email: "majumder.jeet111@gmail.com",
     address: {
       // Shown as: street, area, city (district), state postalCode
@@ -125,7 +125,7 @@ export const site = {
   // Heading for the stats row (read by screen readers and search engines, not shown)
   statsHeading: "Dent-O-Care at a glance",
   stats: [
-    { value: 12, suffix: "+", label: "Years of experience", icon: "calendar" },
+    { value: 6, suffix: "+", label: "Years of experience", icon: "calendar" },
     { value: 35, suffix: "+", label: "5-star reviews", icon: "smile" },
     { value: 5, decimals: 1, suffix: "", star: true, label: "Google rating", icon: "star" },
     { value: 15, suffix: "+", label: "Treatments under one roof", icon: "stethoscope" },
@@ -328,7 +328,7 @@ export const site = {
     // Add more as a list, e.g. ["BDS", "MDS (Orthodontics)"]
     qualifications: ["BDS"],
     college: "",
-    experienceYears: 12,
+    experienceYears: 6,
     languages: ["English", "Bengali", "Hindi"],
     quote: "I want every patient to leave my chair smiling, not nervous. Good dentistry starts with listening.",
     bio: "Dr. Majumder explains every option in plain words before anything begins. He keeps treatments as gentle as possible and never rushes an appointment, so patients of every age feel at ease.",
