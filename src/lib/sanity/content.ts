@@ -178,6 +178,39 @@ function shapeClinic(c: NonNullable<ClinicSettingsQueryResult>, seo: SeoSettings
   };
 }
 
+type GalleryCategory = "smiles" | "treatment" | "clinic" | "team";
+const GALLERY_CATEGORIES: GalleryCategory[] = ["smiles", "treatment", "clinic", "team"];
+/** Bento tiles that are tall (1 column × 2 rows): portrait smile photos go there */
+const TALL_TILES = [3, 6];
+const PREVIEW_COUNT = 8;
+
+/**
+ * Gallery photos for the home page preview and the /gallery page.
+ * - all: every visible photo in the Studio order (smiles only with consent, filtered by the query)
+ * - photos: home order: featured first, up to 2 smiles placed in the tall tiles, then the rest
+ */
+function galleryPhotos(items: NonNullable<GalleryQueryResult>["items"]) {
+  const all = items
+    .map((p, i) => ({
+      id: p._id,
+      caption: p.caption ?? "",
+      category: (GALLERY_CATEGORIES.includes(p.category as GalleryCategory) ? p.category : "clinic") as GalleryCategory,
+      featured: Boolean(p.featured),
+      image: toCmsImage(p.image, p.caption || `Photo ${i + 1} of the clinic`),
+    }))
+    .filter((p): p is typeof p & { image: NonNullable<typeof p.image> } => Boolean(p.image));
+
+  const smiles = all.filter((p) => p.category === "smiles");
+  const others = all.filter((p) => p.category !== "smiles");
+  const byFeatured = [...others.filter((p) => p.featured), ...others.filter((p) => !p.featured)];
+  const previewSmiles = smiles.slice(0, 2);
+  const preview = byFeatured.slice(0, PREVIEW_COUNT - previewSmiles.length);
+  previewSmiles.forEach((smile, i) => preview.splice(Math.min(TALL_TILES[i], preview.length), 0, smile));
+  const rest = all.filter((p) => !preview.includes(p));
+
+  return { photos: [...preview, ...rest], all };
+}
+
 /** Everything the home page needs, or `null` if the clinic settings can't be loaded. */
 export async function getSiteContent() {
   const data = await loadAll();
@@ -196,6 +229,7 @@ export async function getSiteContent() {
     "#results": Boolean(data.results?.section && data.results.cases.length),
     "#doctors": Boolean(data.doctor),
     "#gallery": Boolean(data.gallery?.section && data.gallery.items.length),
+    "/gallery": Boolean(data.gallery?.section && data.gallery.items.length),
     "#testimonials": Boolean(data.testimonials?.section && data.testimonials.items.length),
     "#faq": Boolean(data.faq?.section),
     "#booking": Boolean(data.booking),
@@ -375,13 +409,7 @@ export async function getSiteContent() {
             title: headingMarkup(data.gallery.section.heading, data.gallery.section.accentWord),
             text: data.gallery.section.paragraph ?? "",
             ...text.gallery,
-            photos: data.gallery.items
-              .map((p, i) => ({
-                id: p._id,
-                caption: p.caption ?? "",
-                image: toCmsImage(p.image, p.caption || `Photo ${i + 1} of the clinic`),
-              }))
-              .filter((p): p is typeof p & { image: NonNullable<typeof p.image> } => Boolean(p.image)),
+            ...galleryPhotos(data.gallery.items),
           }
         : null,
 

@@ -79,6 +79,8 @@ export type GalleryPhoto = {
   _updatedAt: string;
   _rev: string;
   orderRank?: string;
+  category: "clinic" | "treatment" | "team" | "smiles";
+  consent?: boolean;
   image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -1026,7 +1028,7 @@ export type FaqQueryResult = {
 
 // Source: src/lib/sanity/queries.ts
 // Variable: galleryQuery
-// Query: {  "section": *[_type == "gallerySection" && _id == "gallerySection"][0]{ eyebrow, heading, accentWord, paragraph },  "items": *[_type == "galleryPhoto" && defined(image.asset)] | order(featured desc, orderRank) {    _id, caption,    image {  alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }}  }}
+// Query: {  "section": *[_type == "gallerySection" && _id == "gallerySection"][0]{ eyebrow, heading, accentWord, paragraph },  "items": *[_type == "galleryPhoto" && defined(image.asset) && (category != "smiles" || consent == true)] | order(orderRank) {    _id, caption, category, featured,    image {  alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }}  }}
 export type GalleryQueryResult = {
   section: {
     eyebrow: string;
@@ -1037,6 +1039,8 @@ export type GalleryQueryResult = {
   items: Array<{
     _id: string;
     caption: string | null;
+    category: "clinic" | "smiles" | "team" | "treatment";
+    featured: boolean | null;
     image: {
       alt: string | null;
       crop: SanityImageCrop | null;
@@ -1101,7 +1105,7 @@ declare global {
     '{\n  "section": *[_type == "resultsSection" && _id == "resultsSection"][0]{ eyebrow, heading, accentWord, paragraph },\n  "cases": *[_type == "beforeAfterCase" && consent == true] | order(orderRank) {\n    _id, title, treatment, duration, visits, secondLabel, layout, isIllustration,\n    before {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n},\n    after {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n}\n  }\n}': ResultsQueryResult;
     '{\n  "section": *[_type == "testimonialsSection" && _id == "testimonialsSection"][0]{ eyebrow, heading, accentWord, paragraph },\n  "items": *[_type == "testimonial" && permission == true] | order(orderRank) {\n    _id, name, treatment, rating, quote, source,\n    photo {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n}\n  }\n}': TestimonialsQueryResult;
     '{\n  "section": *[_type == "faqSection" && _id == "faqSection"][0]{ eyebrow, heading, accentWord, paragraph },\n  "items": *[_type == "faq"] | order(orderRank) { _id, question, answer }\n}': FaqQueryResult;
-    '{\n  "section": *[_type == "gallerySection" && _id == "gallerySection"][0]{ eyebrow, heading, accentWord, paragraph },\n  "items": *[_type == "galleryPhoto" && defined(image.asset)] | order(featured desc, orderRank) {\n    _id, caption,\n    image {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n}\n  }\n}': GalleryQueryResult;
+    '{\n  "section": *[_type == "gallerySection" && _id == "gallerySection"][0]{ eyebrow, heading, accentWord, paragraph },\n  "items": *[_type == "galleryPhoto" && defined(image.asset) && (category != "smiles" || consent == true)] | order(orderRank) {\n    _id, caption, category, featured,\n    image {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n}\n  }\n}': GalleryQueryResult;
     '*[_type == "bookingSection" && _id == "bookingSection"][0]{\n  eyebrow, heading, accentWord, paragraph,\n  image {\n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip, dimensions { width, height } } }\n}\n}': BookingQueryResult;
     '*[!(_id in path("drafts.**")) && !(_type match "sanity.*") && !(_type match "system.*")] | order(_updatedAt desc)[0]._updatedAt': LastUpdatedQueryResult;
   }

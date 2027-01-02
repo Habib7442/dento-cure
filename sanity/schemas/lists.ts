@@ -157,6 +157,34 @@ export const galleryPhoto = defineType({
   orderings: [orderRankOrdering],
   fields: [
     orderRankField({ type: "galleryPhoto" }),
+    defineField({
+      name: "category",
+      title: "Category",
+      type: "string",
+      description: "Which tab the photo appears under on the Gallery page.",
+      options: {
+        list: [
+          { title: "Clinic", value: "clinic" },
+          { title: "Treatment", value: "treatment" },
+          { title: "Team", value: "team" },
+          { title: "Smiles (patient photos)", value: "smiles" },
+        ],
+        layout: "dropdown",
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "consent",
+      title: "Patient consent received",
+      type: "boolean",
+      initialValue: false,
+      hidden: ({ parent }) => parent?.category !== "smiles",
+      description: "Tick only when the patient has given written permission to show this photo. Unticked smiles are hidden on the website.",
+      validation: (rule) =>
+        rule.custom((value, context) =>
+          (context.parent as { category?: string } | undefined)?.category !== "smiles" || value ? true : "Hidden on website until consent is ticked",
+        ).warning(),
+    }),
     imageField({ name: "image", title: "Photo" }),
     defineField({ name: "caption", title: "Caption (optional)", type: "string", validation: (rule) => rule.max(80) }),
     defineField({
@@ -168,8 +196,18 @@ export const galleryPhoto = defineType({
     }),
   ],
   preview: {
-    select: { caption: "caption", alt: "image.alt", featured: "featured", media: "image" },
-    prepare: ({ caption, alt, featured, media }) => ({ title: caption || alt || "Photo", subtitle: featured ? "★ Featured" : "", media }),
+    select: { caption: "caption", alt: "image.alt", featured: "featured", category: "category", consent: "consent", media: "image" },
+    prepare: ({ caption, alt, featured, category, consent, media }) => ({
+      title: caption || alt || "Photo",
+      subtitle: [
+        category ? category[0].toUpperCase() + category.slice(1) : "⚠ No category",
+        featured && "★ Featured",
+        category === "smiles" && !consent && "⚠ Hidden on website until consent is ticked",
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      media,
+    }),
   },
 });
 

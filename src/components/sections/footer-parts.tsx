@@ -20,15 +20,16 @@ export function LinkArrow() {
 }
 
 /** Treatment links: scroll to the booking form with that treatment pre-selected (?service=id) */
-export function TreatmentLinks({ items }: { items: { id: string; title: string }[] }) {
+export function TreatmentLinks({ items, onHome = true }: { items: { id: string; title: string }[]; onHome?: boolean }) {
   const lenis = useLenis();
   return (
     <ul className="grid gap-3">
       {items.map((service) => (
         <li key={service.id}>
           <a
-            href={`?service=${service.id}#booking`}
+            href={`${onHome ? "" : "/"}?service=${service.id}#booking`}
             onClick={(event) => {
+              if (!onHome) return; // other pages: open the home page booking form
               event.preventDefault();
               selectServiceForBooking(service.id);
               lenis?.scrollTo("#booking");

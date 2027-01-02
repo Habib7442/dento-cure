@@ -89,11 +89,11 @@ export const faqQuery = defineQuery(`{
   "items": *[_type == "faq"] | order(orderRank) { _id, question, answer }
 }`);
 
-// Featured photos first (the first 8 fill the grid), then the order set in the Studio
+// In the Studio order. Patient smile photos are only included once consent is ticked.
 export const galleryQuery = defineQuery(`{
   "section": *[_type == "gallerySection" && _id == "gallerySection"][0]{ eyebrow, heading, accentWord, paragraph },
-  "items": *[_type == "galleryPhoto" && defined(image.asset)] | order(featured desc, orderRank) {
-    _id, caption,
+  "items": *[_type == "galleryPhoto" && defined(image.asset) && (category != "smiles" || consent == true)] | order(orderRank) {
+    _id, caption, category, featured,
     image ${IMAGE}
   }
 }`);

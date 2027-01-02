@@ -13,7 +13,7 @@ export const ui = {
       { label: "About", href: "#about" },
       { label: "Services", href: "#services" },
       { label: "Doctor", href: "#doctors" },
-      { label: "Gallery", href: "#gallery" },
+      { label: "Gallery", href: "/gallery" },
       { label: "Reviews", href: "#testimonials" },
       { label: "FAQ", href: "#faq" },
     ],
@@ -105,7 +105,27 @@ export const ui = {
   },
 
   gallery: {
-    viewAll: "View all photos",
+    viewAll: "View full gallery",
+    href: "/gallery",
+    page: {
+      title: "Gallery | Dent-O-Care Dental Clinic in Sribhumi",
+      description:
+        "Real photos from Dent-O-Care in Sribhumi (Karimganj): our clinic, our team at work, our treatments and our happy patients.",
+      breadcrumb: { home: "Home", current: "Gallery", label: "Breadcrumb" },
+      eyebrow: "Inside our clinic",
+      heading: "Real *smiles*, real care",
+      text: "Photos from our clinic in Sribhumi — our team, our treatments and our happy patients.",
+      tabsLabel: "Filter photos",
+      tabs: { all: "All", smiles: "Smiles", treatment: "Treatment", clinic: "Clinic", team: "Team" },
+      highlight: { title: "Smiles we're proud of", text: "Every smile here belongs to a real Dent-O-Care patient." },
+      cta: {
+        title: "Want a smile like *these*?",
+        bookLabel: "Book a visit",
+        bookHref: "/#booking",
+        whatsappLabel: "Chat on WhatsApp",
+        whatsappMessage: "Hi, I saw your gallery and I'd like to book a visit.",
+      },
+    },
     lightbox: {
       label: "Clinic photos",
       close: "Close photos",

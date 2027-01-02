@@ -393,6 +393,38 @@
         },
         "optional": true
       },
+      "category": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "clinic"
+            },
+            {
+              "type": "string",
+              "value": "treatment"
+            },
+            {
+              "type": "string",
+              "value": "team"
+            },
+            {
+              "type": "string",
+              "value": "smiles"
+            }
+          ]
+        },
+        "optional": false
+      },
+      "consent": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
       "image": {
         "type": "objectAttribute",
         "value": {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { useLenis } from "lenis/react";
 import { ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-react";
@@ -9,6 +10,7 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/com
 import { ToothIcon } from "@/components/shared/tooth-icon";
 import { EASE } from "@/components/motion";
 import { useSite } from "@/components/providers/site-content";
+import { pageHref } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 
@@ -21,7 +23,11 @@ const FAST_SCROLL = 10;
 
 export function Navbar() {
   const { nav } = useSite().ui;
-  const [compact, setCompact] = useState(false);
+  // Other pages (e.g. /gallery) have no dark hero behind the navbar, so it is always the white pill there
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
+  const compact = scrolled || !onHome;
   const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState<string>(nav.links[0].href);
   const { scrollY } = useScroll();
@@ -31,6 +37,7 @@ export function Navbar() {
     const line = window.innerHeight * 0.35;
     let current: string = nav.links[0].href;
     for (const link of nav.links) {
+      if (!link.href.startsWith("#")) continue; // page links (e.g. /gallery) aren't sections
       const section = document.getElementById(link.href.slice(1));
       if (section && section.getBoundingClientRect().top <= line) current = link.href;
     }
@@ -40,7 +47,7 @@ export function Navbar() {
   // Sync once on load (e.g. after a refresh halfway down the page)
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      setCompact(window.scrollY > COMPACT_AFTER);
+      setScrolled(window.scrollY > COMPACT_AFTER);
       updateActive();
     });
     return () => cancelAnimationFrame(frame);
@@ -48,7 +55,7 @@ export function Navbar() {
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const delta = y - (scrollY.getPrevious() ?? y);
-    setCompact(y > COMPACT_AFTER);
+    setScrolled(y > COMPACT_AFTER);
     if (y < HIDE_AFTER || delta < -2) setHidden(false);
     else if (delta > FAST_SCROLL) setHidden(true);
     updateActive();
@@ -75,7 +82,7 @@ export function Navbar() {
               : "max-w-full border-transparent bg-transparent px-4 py-4 sm:px-6 md:px-10 md:py-6 lg:px-12",
           )}
         >
-          <Logo light={!compact} />
+          <Logo light={!compact} onHome={onHome} />
 
           {/* Desktop links */}
           <nav aria-label={nav.aria.mainNav} className="hidden lg:block">
@@ -88,13 +95,14 @@ export function Navbar() {
               )}
             >
               {nav.links.map((link) => {
-                const isActive = active === link.href;
+                // Home: the section in view. Other pages: the link to that page (e.g. Gallery on /gallery)
+                const isActive = onHome ? active === link.href : link.href === pathname;
                 return (
                   <li key={link.href}>
                     <a
-                      href={link.href}
+                      href={pageHref(link.href, onHome)}
                       onClick={() => setActive(link.href)}
-                      aria-current={isActive ? "location" : undefined}
+                      aria-current={isActive ? (onHome ? "location" : "page") : undefined}
                       className={cn(
                         "focus-ring relative block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
                         isActive
@@ -127,9 +135,9 @@ export function Navbar() {
 
           <div className="flex items-center gap-2 justify-self-end">
             <Button asChild variant="lime" className="focus-ring hidden h-11 px-6 font-semibold sm:inline-flex">
-              <a href={nav.cta.href}>{nav.cta.label}</a>
+              <a href={pageHref(nav.cta.href, onHome)}>{nav.cta.label}</a>
             </Button>
-            <MobileMenu compact={compact} />
+            <MobileMenu compact={compact} onHome={onHome} />
           </div>
         </div>
       </div>
@@ -137,12 +145,12 @@ export function Navbar() {
   );
 }
 
-function Logo({ light }: { light: boolean }) {
+function Logo({ light, onHome }: { light: boolean; onHome: boolean }) {
   const { ui, shortName } = useSite();
   const { nav } = ui;
   return (
     <a
-      href="#home"
+      href={onHome ? "#home" : "/"}
       aria-label={nav.aria.home}
       className="focus-ring flex w-fit items-center gap-2.5 justify-self-start rounded-full"
     >
@@ -161,18 +169,22 @@ function Logo({ light }: { light: boolean }) {
   );
 }
 
-function MobileMenu({ compact }: { compact: boolean }) {
+function MobileMenu({ compact, onHome }: { compact: boolean; onHome: boolean }) {
   const { ui, contact, shortName } = useSite();
   const { nav } = ui;
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const lenis = useLenis();
   const reduce = useReducedMotion();
   const pendingHref = useRef<string | null>(null);
 
   // Close the sheet first, then scroll once it has fully closed (page scroll is locked while open).
+  // Links to another page (e.g. /gallery, or /#about from /gallery) just navigate.
   function goTo(event: React.MouseEvent<HTMLAnchorElement>) {
+    const href = event.currentTarget.getAttribute("href");
+    if (!href?.startsWith("#")) return;
     event.preventDefault();
-    pendingHref.current = event.currentTarget.getAttribute("href");
+    pendingHref.current = href;
     setOpen(false);
   }
 
@@ -235,8 +247,9 @@ function MobileMenu({ compact }: { compact: boolean }) {
                   transition={reduce ? { duration: 0 } : { duration: 0.45, delay: 0.08 + i * 0.05, ease: EASE }}
                 >
                   <a
-                    href={link.href}
+                    href={pageHref(link.href, onHome)}
                     onClick={goTo}
+                    aria-current={!onHome && link.href === pathname ? "page" : undefined}
                     className="focus-ring group flex items-center justify-between rounded-2xl border-b border-white/10 py-4 font-heading text-3xl font-medium tracking-tight text-white transition-colors hover:text-lime"
                   >
                     {link.label}
@@ -252,7 +265,7 @@ function MobileMenu({ compact }: { compact: boolean }) {
 
           <div className="mt-auto flex flex-col gap-3 pt-10">
             <Button asChild variant="lime" className="focus-ring h-14 text-base font-semibold">
-              <a href={nav.cta.href} onClick={goTo}>
+              <a href={pageHref(nav.cta.href, onHome)} onClick={goTo}>
                 {nav.cta.label}
               </a>
             </Button>

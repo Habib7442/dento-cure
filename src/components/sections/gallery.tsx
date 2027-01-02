@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
-import { Images } from "lucide-react";
+import { ArrowRight, Images } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeUp, Stagger, StaggerItem, TextReveal } from "@/components/motion";
 import { useSite } from "@/components/providers/site-content";
@@ -126,14 +126,15 @@ function GallerySection({ gallery }: { gallery: GalleryContent }) {
 
         <FadeUp delay={0.1} y={16} className="mt-8 flex justify-center md:mt-10">
           <Button
-            type="button"
+            asChild
             variant="outline"
-            onClick={() => setOpen(0)}
-            className="focus-ring h-[52px] gap-2.5 border-midnight bg-transparent px-6 text-base font-semibold text-midnight hover:bg-midnight hover:text-white"
+            className="focus-ring group/all h-[52px] gap-2.5 border-midnight bg-transparent px-6 text-base font-semibold text-midnight hover:bg-midnight hover:text-white"
           >
-            <Images aria-hidden className="size-5" />
-            {gallery.viewAll}
-            <span className="text-body/80 tabular-nums [button:hover_&]:text-white/70">({photos.length})</span>
+            <a href={gallery.href}>
+              <Images aria-hidden className="size-5" />
+              {gallery.viewAll}
+              <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover/all:translate-x-1" />
+            </a>
           </Button>
         </FadeUp>
       </div>

@@ -8,6 +8,7 @@ import { ToothIcon } from "@/components/shared/tooth-icon";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 import type { SiteContent } from "@/lib/sanity/content";
 import { hoursLines } from "@/lib/hours";
+import { pageHref } from "@/lib/links";
 import { BackToTop, LinkArrow, TreatmentLinks, Wordmark, linkClass } from "./footer-parts";
 
 // The copyright year. Cached (refreshed daily), because the page is prerendered.
@@ -20,7 +21,8 @@ async function getCurrentYear() {
 const headingClass = "text-[13px] font-semibold tracking-[0.14em] text-softblue uppercase";
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-export async function Footer({ site }: { site: SiteContent }) {
+/** onHome: false on other pages (e.g. /gallery), so section links go to "/#about" etc. */
+export async function Footer({ site, onHome = true }: { site: SiteContent; onHome?: boolean }) {
   const year = await getCurrentYear();
   const { footer, contact, social } = site;
   const { address } = contact;
@@ -50,7 +52,7 @@ export async function Footer({ site }: { site: SiteContent }) {
                 variant="lime"
                 className="focus-ring group/cta h-[52px] gap-3 px-7 text-base font-semibold hover:bg-lime"
               >
-                <a href={footer.cta.bookHref}>
+                <a href={pageHref(footer.cta.bookHref, onHome)}>
                   {footer.cta.bookLabel}
                   <ArrowRight
                     aria-hidden
@@ -79,7 +81,7 @@ export async function Footer({ site }: { site: SiteContent }) {
           <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.15fr_0.8fr_0.95fr_1.5fr] lg:gap-x-10">
             {/* Brand */}
             <div className="col-span-2 lg:col-span-1">
-              <a href="#home" aria-label={site.ui.nav.aria.home} className="focus-ring inline-flex items-center gap-2.5 rounded-full">
+              <a href={onHome ? "#home" : "/"} aria-label={site.ui.nav.aria.home} className="focus-ring inline-flex items-center gap-2.5 rounded-full">
                 <span className="grid size-9 place-items-center rounded-full bg-lime text-midnight">
                   <ToothIcon className="size-5" />
                 </span>
@@ -112,7 +114,7 @@ export async function Footer({ site }: { site: SiteContent }) {
               <ul className="mt-5 grid gap-3">
                 {footer.quickLinks.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href} className={linkClass}>
+                    <a href={pageHref(link.href, onHome)} className={linkClass}>
                       {link.label}
                       <LinkArrow />
                     </a>
@@ -127,7 +129,7 @@ export async function Footer({ site }: { site: SiteContent }) {
                 {footer.treatmentsTitle}
               </h3>
               <div className="mt-5">
-                <TreatmentLinks items={(site.services?.items ?? []).map((s) => ({ id: s.id, title: s.title }))} />
+                <TreatmentLinks onHome={onHome} items={(site.services?.items ?? []).map((s) => ({ id: s.id, title: s.title }))} />
               </div>
             </nav>
 
